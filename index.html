@@ -2527,5 +2527,48 @@ if(SEQ.indexOf('bride')<0)SEQ.splice(SEQ.indexOf('settings')<0?SEQ.length:SEQ.in
 reg('bride',el=>{el.innerHTML=`<div class="card bride-soon"><div class="bs-ic">${icon('ring')}</div><h1>تجهيزات العروسة</h1><div class="bs-badge">قريباً ✨</div><p>مساحة متكاملة لتنظيم كل تفاصيل وتجهيزات يومكِ المميز بكل حب وهدوء... نعمل على تجهيزها لكِ قريباً</p></div>`});
 /* ===================== END OF PART 30 ===================== */
 </script>
+
+<!-- ===== رأيكِ يهمني + عدّاد الزيارات (GoatCounter) ===== -->
+<script data-goatcounter="https://raghad.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<button onclick="document.getElementById('fb-modal').style.display='flex'" style="position:fixed;bottom:80px;left:20px;z-index:9999;background:#d9778b;color:#fff;border:none;border-radius:50px;padding:12px 20px;font-family:inherit;font-size:14px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,0.18);cursor:pointer;">
+  💬 رأيكِ يهمني
+</button>
+
+<div id="fb-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:10000;align-items:center;justify-content:center;padding:14px;direction:rtl;">
+  <div style="background:#fff;border-radius:18px;padding:20px;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,0.25);text-align:right;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #f0f0f0;padding-bottom:10px;">
+      <h3 style="margin:0;font-size:17px;color:#333;">شاركيني رأيكِ في الأجندة ✨</h3>
+      <button onclick="document.getElementById('fb-modal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;color:#888;padding:0 6px;">✕</button>
+    </div>
+    <form action="https://formspree.io/f/xqpbkvgp" method="POST" style="display:flex;flex-direction:column;gap:14px;">
+      <div>
+        <label style="display:block;font-size:13px;font-weight:bold;color:#555;margin-bottom:5px;">الاسم (اختياري)</label>
+        <input type="text" name="الاسم" placeholder="اكتبي اسمكِ هنا..." style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:14px;">
+      </div>
+      <div>
+        <label style="display:block;font-size:13px;font-weight:bold;color:#555;margin-bottom:5px;">كيف كانت تجربتكِ للأجندة بشكل عام؟</label>
+        <select name="التقييم_العام" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:14px;background:#fff;">
+          <option value="رهيبة وسهلة وممتعة 💖">😍 رهيبة وسهلة وممتعة</option>
+          <option value="حلوة بس يبيلها شوية تعديلات ✨">😊 حلوة بس يبيلها شوية تعديلات</option>
+          <option value="حسيتها صعبة أو معقدة شوي 🤔">🤔 حسيتها صعبة أو معقدة شوي</option>
+        </select>
+      </div>
+      <div>
+        <label style="display:block;font-size:13px;font-weight:bold;color:#2e7d32;margin-bottom:5px;">💖 إيش أكثر شي عجبك وحسيتيه مفيد؟</label>
+        <textarea name="الاشياء_المميزة" rows="2" placeholder="مثلاً: اختبار الألوان، التخطيط اليومي، التصميم..." style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:14px;resize:vertical;"></textarea>
+      </div>
+      <div>
+        <label style="display:block;font-size:13px;font-weight:bold;color:#c62828;margin-bottom:5px;">⚠️ إيش الشي اللي حسيتيه صعب، ماله داعي، أو ما اشتغل معك؟</label>
+        <textarea name="المشاكل_والاشياء_الغير_ضرورية" rows="2" placeholder="قولي لي بكل صراحة عشان أعدله أو أحذفه..." style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:14px;resize:vertical;"></textarea>
+      </div>
+      <div>
+        <label style="display:block;font-size:13px;font-weight:bold;color:#1565c0;margin-bottom:5px;">💡 عندك فكرة إضافة تتمنين تكون موجودة؟</label>
+        <textarea name="اقتراحات_واضافات" rows="2" placeholder="أي فكرة تخطر ببالك بتفيدني جداً..." style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:14px;resize:vertical;"></textarea>
+      </div>
+      <button type="submit" style="background:#d9778b;color:#fff;border:none;border-radius:10px;padding:13px;font-family:inherit;font-size:15px;font-weight:bold;cursor:pointer;margin-top:4px;">إرسال الملاحظات 💌</button>
+    </form>
+  </div>
+</div>
 </body>
 </html>
