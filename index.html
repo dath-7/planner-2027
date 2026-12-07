@@ -1,17 +1,21 @@
 <!DOCTYPE html>
+<!--
+  A LITTLE BETTER EVERY DAY — 2027 Life Planner
+  تصميم وتطوير: Raghad Mujeeb
+  جميع الحقوق محفوظة © 2026–2027 — الملكية الفكرية والتصميم لـ Raghad Mujeeb.
+  All rights reserved © 2026–2027 Raghad Mujeeb.
+-->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="Raghad Mujeeb">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A LITTLE BETTER EVERY DAY — 2027</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#FAF7F2">
+<meta name="theme-color" content="#F3EAD8">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="أجندة 2027">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
+<meta name="apple-mobile-web-app-title" content="مخطط 2027">
 <style>
 :root{--bg:#FAF7F2;--card:#fff;--line:#EAE2D6;--tx:#3D352E;--tx2:#8A7D72;--rose:#D49A9A;--sage:#8FA893;--gold:#C5A880;--rose-bg:#F5EAE8;--sage-bg:#EDF2EC;--sh:0 4px 18px rgba(61,53,46,.06);--r:18px;
 --font:"Noto Naskh Arabic","Segoe UI","Tahoma","Geeza Pro","Arial",sans-serif}
@@ -135,9 +139,7 @@ function loadDB(){
 }
 function setStatus(s){const el=$('#save-st');if(!el)return;el.className=s==='err'?'err':'';
  el.textContent={saving:'جارٍ الحفظ...',ok:'تم الحفظ تلقائياً ✓',err:'تعذر الحفظ، يرجى الانتباه.'}[s]||''}
-function save(){setStatus('saving');clearTimeout(saveTimer);
- saveTimer=setTimeout(()=>{try{const s=JSON.stringify(DB);localStorage.setItem(KEY,s);
-  if(localStorage.getItem(KEY)!==s)throw new Error('verify');setStatus('ok')}catch(e){setStatus('err');UI.toast('⚠️ مساحة التخزين ممتلئة! يرجى تصدير نسخة احتياطية وحذف بعض العناصر القديمة')}},250)}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 /* data(key, default) يعيد كائن القسم ويُنشئه عند أول استخدام */
 function data(key,def){if(DB.data[key]===undefined)DB.data[key]=typeof def==='function'?def():def;return DB.data[key]}
 window.addEventListener('beforeunload',()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}});
@@ -192,31 +194,18 @@ $('#ov').addEventListener('mousedown',e=>{if(e.target.id==='ov')UI.close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')UI.close()});
 
 /* ---- التنقل والتسجيل ---- */
-const NAV=[['home','الرئيسية','home'],['vision','رؤيتي وعجلة الحياة','eye'],['worship','العبادات ورمضان','moon'],['planner','البلانر','cal'],['budget','الميزانية والادخار','coin'],['people','علاقاتي','heart'],['hobbies','هواياتي وإبداعي','pal'],['journal','الجورنال وتطوير الذات','book']];
+const NAV=[['home','الرئيسية','home'],['vision','رؤيتي وعجلة الحياة','eye'],['worship','العبادات ورمضان','moon'],['planner','المفكرة','cal'],['budget','الميزانية والادخار','coin'],['people','علاقاتي','heart'],['hobbies','هواياتي وإبداعي','pal'],['journal','الجورنال وتطوير الذات','book']];
 const Pages={},Actions={};
 const reg=(id,fn)=>{Pages[id]=fn};
 let cur='home';
 function go(id){location.hash='#/'+id}
-function render(){
- const id=(location.hash.match(/^#\/(\w+)/)||[])[1]||'home';cur=id;
- const el=$('#main');el.style.animation='none';void el.offsetWidth;el.style.animation='';
- try{
-  if(id==='settings')Pages.settings(el);
-  else if(Pages[id])Pages[id](el);
-  else el.innerHTML=`<div class="empty">هذا القسم سيُضاف في الأجزاء القادمة من الملف.</div>`;
- }catch(e){el.innerHTML=`<div class="empty">تعذر عرض هذه الصفحة: ${esc(e.message)}</div>`;console.error(e)}
- IMG.hydrate(el);drawNav();window.scrollTo(0,0)}
-function drawNav(){
- const item=(n,cls)=>`<button class="nav-i ${n[0]===cur?'on':''}" data-act="nav" data-id="${n[0]}">${icon(n[2])}<span class="lbl">${n[1]}</span></button>`;
- $('#side').innerHTML=`<div class="brand" data-act="goHome">A LITTLE BETTER<br>EVERY DAY — 2027<small class="lbl">مساحة صغيرة لحياة أكبر.</small></div>`+NAV.map(item).join('')+item(['settings','الإعدادات','gear']);
- const b=[0,1,3,5].map(i=>NAV[i]);
- $('#bnav').innerHTML=b.map(n=>`<button class="${n[0]===cur?'on':''}" data-act="nav" data-id="${n[0]}">${icon(n[2])}${n[1].split(' ')[0]}</button>`).join('')+`<button data-act="more">${icon('more')}المزيد</button>`;
- $('#btn-theme').innerHTML=icon(DB.settings.theme==='dark'?'sun':'moon');$('#btn-home').innerHTML=icon('home');$('#btn-min').innerHTML=icon('menu')}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 Object.assign(Actions,{
  nav:a=>{UI.close();go(a.dataset.id)},goHome:()=>go('home'),
  toggleTheme:()=>{DB.settings.theme=DB.settings.theme==='dark'?'light':'dark';applyTheme();save();render()}
 });
-function applyTheme(){document.documentElement.dataset.theme=DB.settings.theme}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 /* تفويض الأحداث العام */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&Actions[a.dataset.act]){e.preventDefault();Actions[a.dataset.act](a,e)}});
 window.addEventListener('hashchange',render);
@@ -230,7 +219,7 @@ reg('settings',el=>{const s=DB.settings,last=s.lastBackup?fmtDate(s.lastBackup.s
  <label>بداية رمضان 1448هـ (تقديرية، عدّليها حسب الإعلان الرسمي)</label><input type="date" id="s-ram" value="${s.ramadanStart}">
  <label>أول أيام عيد الفطر (تقديري)</label><input type="date" id="s-eid" value="${s.eidStart}"></div>
  <div class="card sage"><h2>النسخ الاحتياطي</h2><p class="sub">آخر نسخة: ${last}. حذف بيانات المتصفح قد يمحو بياناتك إن لم تحتفظي بنسخة احتياطية.</p>
- <div class="row"><button class="btn" data-act="export">تصدير نسخة JSON</button><button class="btn ghost" data-act="import">استيراد نسخة</button></div>
+ <div class="row"><button class="btn" data-act="export">تصدير نسخة احتياطية</button><button class="btn ghost" data-act="import">استيراد نسخة</button></div>
  <input type="file" id="imp-file" accept=".json,application/json" hidden></div></div>`;
  const bind=(id,k)=>$(id).addEventListener('change',e=>{if(k==='currency'&&!e.target.value)return;DB.settings[k]=e.target.value;save()});
  bind('#s-name','name');bind('#s-cur','currency');bind('#s-ram','ramadanStart');bind('#s-eid','eidStart');
@@ -250,10 +239,10 @@ async function importBackup(file){if(!file)return;let p;
   localStorage.setItem(KEY,JSON.stringify(DB));applyTheme();render();UI.toast('تمت الاستعادة بنجاح')}
  catch(e){UI.toast('فشلت الاستعادة، لم تتغير بياناتك')}}
 /* تذكير شهري بالنسخ الاحتياطي (داخل التطبيق فقط) */
-function backupNudge(){const l=DB.settings.lastBackup;if(!l||(Date.now()-new Date(l))>30*864e5)setTimeout(()=>UI.toast('تذكير لطيف: احفظي نسخة احتياطية من الإعدادات'),2500)}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 
 /* ---- التشغيل ---- */
-function boot(){loadDB();applyTheme();setStatus('');render();backupNudge()}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 document.addEventListener('DOMContentLoaded',boot);
 /* ===================== END OF PART 1 ===================== */
 /* ===================== PART 2: HOME + CHALLENGES ===================== */
@@ -301,7 +290,7 @@ function wkCur(){const C=chData(),ws=weekStartOf(today());
 Object.assign(Actions,{
  wkToggle:a=>{const t=wkCur().tasks[+a.dataset.i];t.done=!t.done;save();render()},
  wkChange:()=>{const C=chData(),old=wkCur().title,w=rnd(WK_POOL.filter(x=>x[0]!==old));C.weekly={start:weekStartOf(today()),title:w[0],tasks:w[1].map(t=>({t,done:false}))};save();render()},
- wkToTasks:()=>{const w=wkCur(),T=tasks();let n=0;w.tasks.forEach((x,i)=>{const id='wk'+w.start+i;if(!T.some(t=>t.id===id)){T.push({id,title:x.t,date:addDays(w.start,i%7),time:'',prio:'normal',done:x.done});n++}});save();UI.toast(n?`أُضيفت ${num(n)} مهام إلى البلانر`:'المهام مضافة مسبقاً')}
+ wkToTasks:()=>{const w=wkCur(),T=tasks();let n=0;w.tasks.forEach((x,i)=>{const id='wk'+w.start+i;if(!T.some(t=>t.id===id)){T.push({id,title:x.t,date:addDays(w.start,i%7),time:'',prio:'normal',done:x.done});n++}});save();UI.toast(n?`أُضيفت ${num(n)} مهام إلى المفكرة`:'المهام مضافة مسبقاً')}
 });
 /* ---- صندوق الأنشطة ---- */
 const BOX={'نشاط منزلي':['جرّبي وصفة جديدة','رتّبي رفاً واحداً','شاهدي فيلماً تحبينه'],'خارج المنزل':['قهوة في مكان جديد','تمشّي في حديقة','زيارة معرض أو متحف'],'إبداعي':['ارسمي أو لوّني','اكتبي قصة قصيرة','صوّري تفاصيل جميلة حولك'],'اجتماعي':['اتصلي بصديقة قديمة','ادعي أحداً على فنجان شاي','اكتبي رسالة امتنان لأحد'],'استرخاء':['حمّام دافئ وموسيقى هادئة','تأمل خمس دقائق','تمدد خفيف قبل النوم']};
@@ -310,7 +299,7 @@ reg('challenges',el=>{const w=wkCur(),done=w.tasks.filter(t=>t.done).length,C=ch
  el.innerHTML=`<h1>تحديات الحياة</h1><p class="sub">خطوات صغيرة بلا ضغط، تُرجعكِ للحياة خارج الشاشة.</p><div class="grid">${chCard()}
  <div class="card"><h3>${esc(w.title)}</h3><p class="sub">${num(done)} من ${num(w.tasks.length)} · ${pct(done,w.tasks.length)}%</p>${bar(pct(done,w.tasks.length))}
  <div style="margin:10px 0">${w.tasks.map((t,i)=>`<div class="row" style="padding:4px 0"><button class="chk ${t.done?'on':''}" data-act="wkToggle" data-i="${i}">${t.done?icon('check'):''}</button><span>${esc(t.t)}</span></div>`).join('')}</div>
- <div class="row"><button class="btn sm" data-act="wkToTasks">تحويل إلى مهام البلانر</button><button class="btn sm ghost" data-act="wkChange">تغيير</button></div></div>
+ <div class="row"><button class="btn sm" data-act="wkToTasks">تحويل إلى مهام المفكرة</button><button class="btn sm ghost" data-act="wkChange">تغيير</button></div></div>
  <div class="card rose"><h3>صندوق الأنشطة وقت الملل</h3><div id="box-res" style="min-height:48px;margin:10px 0;font-size:17px">اختاري تصنيفاً أو نشاطاً عشوائياً</div>
  <div class="row">${Object.keys(BOX).map(k=>`<button class="btn sm ghost" data-act="boxPick" data-c="${k}">${k}</button>`).join('')}<button class="btn sm" data-act="boxPick" data-c="*">عشوائي</button></div></div>
  <div class="card"><h3>تحدياتي المفضلة</h3>${C.favs.length?C.favs.map(t=>`<div class="row between" style="padding:4px 0"><span>${esc(t)}</span><button class="btn sm ghost" data-act="chUseFav" data-t="${esc(t)}">اجعليه تحدي اليوم</button></div>`).join(''):'<div class="empty">احفظي التحديات التي تعجبك لتجديها هنا.</div>'}</div></div>`});
@@ -577,7 +566,7 @@ const taskFields=[{k:'title',label:'عنوان المهمة',req:1},{k:'date',la
 
 reg('planner',el=>{const T=[['month','الشهر'],['week','الأسبوع'],['habits','العادات'],['mood','المزاج']];
  if(!wStart)wStart=weekStartOf(new Date().getFullYear()===2027?today():mDate(pMonth));
- el.innerHTML=`<div class="row between"><h1>البلانر</h1><select id="p-m" style="width:auto">${MONTHS.map((n,i)=>`<option value="${i}" ${i===pMonth?'selected':''}>${n} 2027</option>`).join('')}</select></div>
+ el.innerHTML=`<div class="row between"><h1>المفكرة</h1><select id="p-m" style="width:auto">${MONTHS.map((n,i)=>`<option value="${i}" ${i===pMonth?'selected':''}>${n} 2027</option>`).join('')}</select></div>
  <div class="tabs" style="margin-top:12px">${T.map(t=>`<button class="tab ${pTab===t[0]?'on':''}" data-act="pTab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div><div id="pb"></div>`;
  $('#p-m').onchange=e=>{pMonth=+e.target.value;wStart=weekStartOf(mDate(pMonth));render()};
  ({month:pMonthView,week:pWeek,habits:pHabits,mood:pMood})[pTab]($('#pb'))});
@@ -750,10 +739,10 @@ Object.assign(Actions,{
 /* ---- أشخاص أفتقدهم ---- */
 function rMissed(b){const L=pp().missed.slice().sort((x,y)=>(x.done-y.done)||(x.date||'9').localeCompare(y.date||'9'));
  b.innerHTML=`<div class="row between"><span class="sub">من أودّ التواصل معهم قريباً</span><button class="btn" data-act="misAdd">+ إضافة</button></div>${L.length?`<div class="grid" style="margin-top:12px">${L.map(m=>`<div class="card ${m.done?'sage':''}"><div class="row between"><h3>${esc(m.name)}</h3><button class="chk ${m.done?'on':''}" data-act="misDone" data-id="${m.id}" aria-label="تم التواصل">${m.done?icon('check'):''}</button></div><p>${esc(m.note)}</p><p class="sub">💌 ${esc(m.idea||'—')}</p><small class="sub">${m.date?'موعد التواصل: '+fmtDate(m.date):''}</small>
- <div class="row">${m.date?`<button class="btn sm ghost" data-act="toPlanner" data-t="mis${m.id}" data-n="التواصل مع ${esc(m.name)}" data-d="${m.date}">إلى البلانر</button>`:''}<button class="btn sm ghost" data-act="misEdit" data-id="${m.id}">تعديل</button><button class="btn sm ghost" data-act="misDel" data-id="${m.id}">حذف</button></div></div>`).join('')}</div>`:'<div class="empty">من الذي اشتقتِ له؟ سجّلي اسمه وفكرة رسالة.</div>'}`}
+ <div class="row">${m.date?`<button class="btn sm ghost" data-act="toPlanner" data-t="mis${m.id}" data-n="التواصل مع ${esc(m.name)}" data-d="${m.date}">إلى المفكرة</button>`:''}<button class="btn sm ghost" data-act="misEdit" data-id="${m.id}">تعديل</button><button class="btn sm ghost" data-act="misDel" data-id="${m.id}">حذف</button></div></div>`).join('')}</div>`:'<div class="empty">من الذي اشتقتِ له؟ سجّلي اسمه وفكرة رسالة.</div>'}`}
 const misF=[{k:'name',label:'الاسم',req:1},{k:'note',label:'ملاحظة',type:'textarea'},{k:'idea',label:'فكرة رسالة أو مبادرة'},{k:'date',label:'تاريخ التواصل الذي أرغب به',type:'date'}];
-/* إضافة عنصر إلى البلانر دون تكرار */
-Actions.toPlanner=a=>{const T=tasks(),id=a.dataset.t;if(T.some(x=>x.id===id))return UI.toast('مضافة مسبقاً في البلانر');T.push({id,title:a.dataset.n,date:a.dataset.d,time:'',prio:'normal',done:false});save();UI.toast('أُضيفت إلى البلانر ✓')};
+/* إضافة عنصر إلى المفكرة دون تكرار */
+Actions.toPlanner=a=>{const T=tasks(),id=a.dataset.t;if(T.some(x=>x.id===id))return UI.toast('مضافة مسبقاً في المفكرة');T.push({id,title:a.dataset.n,date:a.dataset.d,time:'',prio:'normal',done:false});save();UI.toast('أُضيفت إلى المفكرة ✓')};
 Object.assign(Actions,{
  misAdd:()=>UI.form('شخص أفتقده',misF,{},v=>{pp().missed.push({id:uid(),done:false,...v});save();render()}),
  misEdit:a=>{const m=findIn(pp().missed,a);UI.form('تعديل',misF,m,v=>{Object.assign(m,v);save();render()})},
@@ -781,7 +770,7 @@ Object.assign(Actions,{
 /* ---- المناسبات ---- */
 function rEv(b){const L=pp().events.slice().sort((x,y)=>x.date.localeCompare(y.date)),t=today();
  b.innerHTML=`<div class="row between"><span class="sub">أعياد الميلاد والمناسبات</span><button class="btn" data-act="evAdd">+ مناسبة</button></div>${L.length?L.map(e=>`<div class="card" style="margin-top:10px;${e.date<t?'opacity:.65':''}"><div class="row between"><span><b>${esc(e.title)}</b> <span class="pill">${esc(e.type)}</span><br><small class="sub">${fmtDate(e.date)} ${e.pid?'· '+esc(pName(e.pid)||''):''}</small></span>
- <span><button class="btn sm ghost" data-act="toPlanner" data-t="ev${e.id}" data-n="${esc(e.title)}" data-d="${e.date}">إلى البلانر</button> <button class="btn sm ghost" data-act="evEdit" data-id="${e.id}">تعديل</button> <button class="btn sm ghost" data-act="evDel" data-id="${e.id}">حذف</button></span></div></div>`).join(''):'<div class="empty">أضيفي أعياد الميلاد والمناسبات لتتذكريها.</div>'}`}
+ <span><button class="btn sm ghost" data-act="toPlanner" data-t="ev${e.id}" data-n="${esc(e.title)}" data-d="${e.date}">إلى المفكرة</button> <button class="btn sm ghost" data-act="evEdit" data-id="${e.id}">تعديل</button> <button class="btn sm ghost" data-act="evDel" data-id="${e.id}">حذف</button></span></div></div>`).join(''):'<div class="empty">أضيفي أعياد الميلاد والمناسبات لتتذكريها.</div>'}`}
 const evF=()=>[{k:'title',label:'اسم المناسبة',req:1},{k:'date',label:'التاريخ',type:'date',req:1,def:today()},{k:'type',label:'النوع',type:'select',opts:EV_TYPES.map(x=>[x,x])},{k:'pid',label:'الشخص (اختياري)',type:'select',opts:personOpts()}];
 Object.assign(Actions,{
  evAdd:a=>UI.form('مناسبة جديدة',evF(),{pid:a.dataset.p||''},v=>{pp().events.push({id:uid(),...v});save();render()}),
@@ -956,8 +945,7 @@ const LISTS={
   card:x=>`<h3>${esc(x.name)}</h3><p><span class="pill">${({film:'فيلم',series:'مسلسل',pod:'بودكاست'})[x.type]}</span> <span class="pill">${({want:'أريد مشاهدته',now:'أتابعه',done:'مكتمل'})[x.status]}</span> ${stars(x.rating)}</p><p class="sub">${esc(x.notes)}</p>`},
  wish:{t:'الأمنيات والمشتريات',f:[{k:'name',label:'اسم الشيء',req:1},{k:'img',label:'صورة (اختياري)',type:'image'},{k:'price',label:'السعر المتوقع',type:'number'},{k:'prio',label:'الأولوية',type:'select',opts:PR},{k:'status',label:'الحالة',type:'select',opts:[['wish','أتمناه'],['plan','أخطط لشرائه'],['bought','تم شراؤه']]}],
   card:x=>`${IMG.tag(x.img)}<h3>${esc(x.name)}</h3><p>${x.price?money(x.price):''} <span class="pill">${({wish:'أتمناه',plan:'أخطط لشرائه',bought:'تم شراؤه'})[x.status]}</span> <span class="pill" style="background:var(--rose-bg);color:var(--rose)">${(PR.find(p=>p[0]===x.prio)||PR[2])[1]}</span></p>`}};
-function jLists(b){const L=LISTS[lTab],items=jr()[lTab];
- b.innerHTML=`<div class="tabs">${Object.entries(LISTS).map(([k,v])=>`<button class="tab ${lTab===k?'on':''}" data-act="lTab" data-t="${k}">${v.t}</button>`).join('')}</div>${head(L.t,'lsAdd','+ إضافة')}${items.length?`<div class="grid">${items.map(x=>`<div class="card">${L.card(x)}<div class="row"><button class="btn sm ghost" data-act="lsEdit" data-id="${x.id}">تعديل</button><button class="btn sm ghost" data-act="lsDel" data-id="${x.id}">حذف</button></div></div>`).join('')}</div>`:'<div class="empty">القائمة فارغة، ابدئي بإضافة أول عنصر.</div>'}`}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 Object.assign(Actions,{
  lTab:a=>{lTab=a.dataset.t;render()},
  lsAdd:()=>UI.form('إضافة',LISTS[lTab].f,{status:lTab==='wish'?'wish':'want',prio:'normal'},v=>{jr()[lTab].push({id:uid(),...v});save();render()}),
@@ -1144,31 +1132,20 @@ $('#app').innerHTML=`<div id="topbar"><div id="bk-brand" data-act="goHome">A LIT
 document.body.insertAdjacentHTML('beforeend','<div id="flipbar"></div>');
 
 /* ---------- التسلسل والتنقل ---------- */
-const SECT=[['home','الرئيسية','#D49A9A'],['vision','رؤيتي','#C5A880'],['worship','العبادات','#8FA893'],['planner','البلانر','#A6A3C2'],['budget','الميزانية','#D6B596'],['people','علاقاتي','#B98FA0'],['hobbies','هواياتي','#97B0B8'],['journal','الجورنال','#BDA58F'],['diary','اليوميات','#9DB5A8'],['settings','الإعدادات','#A89F95']];
+const SECT=[['home','الرئيسية','#D49A9A'],['vision','رؤيتي','#C5A880'],['worship','العبادات','#8FA893'],['planner','المفكرة','#A6A3C2'],['budget','الميزانية','#D6B596'],['people','علاقاتي','#B98FA0'],['hobbies','هواياتي','#97B0B8'],['journal','الجورنال','#BDA58F'],['diary','اليوميات','#9DB5A8'],['settings','الإعدادات','#A89F95']];
 let SEQ=null,lastId=null,lastIx=null;
 const dayId=s=>'d'+s.replace(/-/g,'');
 const seq=()=>{if(SEQ)return SEQ;const s=['home','challenges','vision','worship','planner','budget','people','hobbies','journal','diary'];
  for(let m=0;m<12;m++){s.push('div'+m);for(let d=1;d<=daysInMonth(2027,m);d++)s.push(dayId(mDate(m,d)))}s.push('settings');return SEQ=s};
 const sectionOf=id=>/^div\d+$|^d\d{8}$/.test(id)?'diary':id==='write'?'journal':id==='challenges'?'home':SECT.some(s=>s[0]===id)?id:'home';
-function drawBook(id,pix){const sec=sectionOf(id),S=seq();
- $('#tabs').innerHTML=SECT.map(t=>`<button class="bt ${t[0]===sec?'on':''}" style="--tc:${t[2]}" data-act="nav" data-id="${t[0]}" ${t[0]===sec?'aria-current="page"':''}>${t[1]}</button>`).join('');
- $('#pgnum').textContent=num(pix+1);
- $('#flipbar').innerHTML=`<div class="fb-in"><button class="fb" data-act="flipPrev" ${S[pix-1]?'':'disabled'}>▶ الصفحة السابقة</button><button class="fb mid" data-act="toc" aria-label="فهرس الدفتر">☰</button><button class="fb" data-act="flipNext" ${S[pix+1]?'':'disabled'}>الصفحة التالية ◀</button></div>`;
- $('#btn-theme').innerHTML=icon(DB.settings.theme==='dark'?'sun':'moon')}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 function drawNav(){drawBook(cur,lastIx==null?0:lastIx)} // يستبدل نسخة الجزء 1
 function routePage(el,id){let m;
  if(m=id.match(/^div(\d+)$/)){const k=+m[1];if(k>=0&&k<12)return monthDiv(el,k)}
  else if(m=id.match(/^d(\d{4})(\d{2})(\d{2})$/)){const s=`${m[1]}-${m[2]}-${m[3]}`;if(m[1]==='2027'&&+m[2]>=1&&+m[2]<=12&&+m[3]>=1&&+m[3]<=daysInMonth(2027,+m[2]-1))return dayPage(el,s)}
  else if(Pages[id])return Pages[id](el);
  el.innerHTML='<div class="empty">هذه الصفحة غير موجودة في الدفتر.</div>'}
-function render(){ // يستبدل نسخة الجزء 1: يحرّك الصفحة فقط عند تغيّرها، ويحفظ موضع التمرير عند إعادة الرسم
- const m=location.hash.match(/^#\/(\w+)/),id=m?m[1]:'home';cur=id;const el=$('#main'),S=seq(),ix=S.indexOf(id),pix=ix>=0?ix:Math.max(0,S.indexOf(sectionOf(id))),changed=id!==lastId,y=window.scrollY;
- const dir=changed&&lastIx!==null?(pix>=lastIx?'fn':'fp'):'';
- try{routePage(el,id)}catch(e){el.innerHTML=`<div class="empty">تعذر عرض هذه الصفحة: ${esc(e.message)}</div>`;console.error(e)}
- IMG.hydrate(el);drawBook(id,pix);
- if(changed)window.scrollTo(0,0);else window.scrollTo(0,y);
- if(dir){el.classList.remove('fn','fp');void el.offsetWidth;el.classList.add(dir)}
- lastId=id;lastIx=pix}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 const flip=n=>{const t=seq()[(lastIx||0)+n];if(t)go(t)};
 Object.assign(Actions,{flipPrev:()=>flip(-1),flipNext:()=>flip(1),uiClose:()=>UI.close(),
  toc:()=>UI.open(`<h2>فهرس الدفتر</h2>${SECT.filter(s=>s[0]!=='diary').map(s=>`<button class="nav-i" data-act="nav" data-id="${s[0]}"><i style="width:12px;height:12px;border-radius:3px;background:${s[2]}"></i>${s[1]}</button>`).join('')}<button class="nav-i" data-act="nav" data-id="challenges"><i style="width:12px;height:12px;border-radius:3px;background:#D49A9A"></i>تحديات الحياة</button>
@@ -1197,13 +1174,7 @@ let mandColor=MPAL[0][0],curMD=0;
 const P2=(r,a)=>{const t=(a-90)*Math.PI/180;return (r*Math.cos(t)).toFixed(1)+' '+(r*Math.sin(t)).toFixed(1)};
 const petal=(r0,r1,a,w)=>{const rm=(r0+r1)/2*1.08;return `M${P2(r0,a)}Q${P2(rm,a-w)} ${P2(r1,a)}Q${P2(rm,a+w)} ${P2(r0,a)}Z`};
 const seg=(r2,r3,a0,a1)=>`M${P2(r2,a0)}A${r2} ${r2} 0 0 1 ${P2(r2,a1)}L${P2(r3,a1)}A${r3} ${r3} 0 0 0 ${P2(r3,a0)}Z`;
-function monthDiv(el,m){curMD=m;const k=mKey(m),DV=dy(),ph=DV.phrases[k]||PHR[m],C=DV.colors[k]||{},h=hijRange(m),days=daysInMonth(2027,m),t=today();
- el.innerHTML=`<div class="mdiv"><div class="mhead"><div class="mnum">${num(m+1)}</div><h1 class="mtitle">${MONTHS[m]}</h1><div class="sub">٢٠٢٧ · ${esc(h.t)} ${h.est?'<span class="est">(تقديري)</span>':''}</div>
-  <p class="mphrase">« ${esc(ph)} »</p><button class="btn sm ghost" data-act="phEdit">✎ عبارتي الخاصة</button></div>
-  <div><div class="sub" style="text-align:center">اختاري لوناً ثم اضغطي على أي جزء من الرسمة</div>${mandala(m,C)}
-  ${paletteHTML()}</div></div>
- <div class="row" style="margin:18px 0 8px"><button class="btn" data-act="nav" data-id="${dayId(mDate(m,1))}">ابدئي الشهر ← ١ ${MONTHS[m]}</button><button class="btn ghost" data-act="mdPlanner">عرضه في البلانر</button><button class="btn ghost" data-act="nav" data-id="diary">فهرس اليوميات</button></div>
- <div class="chips" aria-label="أيام الشهر">${Array.from({length:days},(_,i)=>{const s=mDate(m,i+1);return `<button class="dchip ${s===t?'on':''} ${dayHas(s)?'has':''}" data-act="nav" data-id="${dayId(s)}">${num(i+1)}</button>`}).join('')}</div>`}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 Object.assign(Actions,{
  mandPick:a=>{mandColor=a.dataset.c;$$('.sw').forEach(b=>b.classList.toggle('on',b===a))},
  mandBrush:a=>{mandBrush=a.dataset.b;$$('[data-act=mandBrush]').forEach(b=>b.classList.toggle('on',b===a))},
@@ -1240,7 +1211,7 @@ function dayPage(el,d){curDay=d;const D=getDay(d),mi=+d.slice(5,7)-1,dn=+d.slice
   <button class="btn sm ghost" data-act="itAdd" data-k="list">☑ قائمة مهام</button><button class="btn sm ghost" data-act="itAdd" data-k="table">▦ جدول</button><button class="btn sm ghost" data-act="itAdd" data-k="reminder">⏰ تذكير</button><button class="btn sm ghost" data-act="stkOpen">✨ ملصق</button>
   <select id="d-paper" style="width:auto;min-height:38px" aria-label="شكل الورقة">${[['lined','ورقة مسطّرة'],['dot','ورقة منقّطة'],['blank','ورقة فارغة']].map(o=>`<option value="${o[0]}" ${o[0]===paper?'selected':''}>${o[1]}</option>`).join('')}</select></div>
  <div class="cv ${paper}" id="cv">${items.map(itHTML).join('')}</div>
- <div class="grid" style="margin-top:16px"><div class="card"><div class="row between"><h3>مهام اليوم من البلانر</h3><button class="btn sm" data-act="tAdd" data-d="${d}">+ مهمة</button></div>${T.length?T.map(t=>`<div class="row" style="padding:4px 0"><button class="chk ${t.done?'on':''}" data-act="tDone" data-id="${t.id}">${t.done?icon('check'):''}</button><span style="${t.done?'text-decoration:line-through;opacity:.6':''}">${esc(t.title)} <small class="sub">${esc(t.time||'')}</small></span></div>`).join(''):'<p class="sub">لا مهام لهذا اليوم.</p>'}</div>
+ <div class="grid" style="margin-top:16px"><div class="card"><div class="row between"><h3>مهام اليوم من المفكرة</h3><button class="btn sm" data-act="tAdd" data-d="${d}">+ مهمة</button></div>${T.length?T.map(t=>`<div class="row" style="padding:4px 0"><button class="chk ${t.done?'on':''}" data-act="tDone" data-id="${t.id}">${t.done?icon('check'):''}</button><span style="${t.done?'text-decoration:line-through;opacity:.6':''}">${esc(t.title)} <small class="sub">${esc(t.time||'')}</small></span></div>`).join(''):'<p class="sub">لا مهام لهذا اليوم.</p>'}</div>
  <div class="card"><h3>كتاباتي في هذا اليوم</h3>${E.length?E.map(e=>`<p><a href="#" data-act="wOpen" data-id="${e.id}">${esc(e.title||excerpt(e.text,40)||'بلا عنوان')}</a> <span class="pill">${tyLbl(typeOf(e))}</span></p>`).join(''):'<p class="sub">لم تكتبي شيئاً بعد، ابدئي من زر «تدوينة هذا اليوم».</p>'}</div></div>`;
  const cv=$('#cv');requestAnimationFrame(()=>fitCanvas(cv));
  $('#d-paper').onchange=e=>{const D2=getDay(d,true);D2.paper=e.target.value;cv.className='cv '+e.target.value;save()};
@@ -1264,7 +1235,7 @@ document.addEventListener('pointerup',endDrag);document.addEventListener('pointe
 /* إجراءات صفحة اليوم */
 const focusIn=id=>setTimeout(()=>{const f=$(`.it[data-id="${id}"] textarea,.it[data-id="${id}"] input[data-f]`);if(f)f.focus()},30);
 const hasContent=it=>it.kind==='sticky'?!!it.text:it.kind==='list'?it.list.some(r=>r.t):it.kind==='table'?it.cells.some(r=>r.some(Boolean)):it.kind==='reminder'?!!(rems().find(r=>r.id===it.rid)||{}).title:false;
-function addItem(it){const D=getDay(curDay,true),n=D.items.length;Object.assign(it,{id:uid(),x:16+(n%3)*196,y:16+Math.floor(n/3)*230,z:nextZ(D)});D.items.push(it);save();render();focusIn(it.id)}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 Object.assign(Actions,{
  itAdd:a=>{const k=a.dataset.k;if(k==='sticky')return addItem({kind:k,color:a.dataset.c,text:'',rot:Math.round((Math.random()*6-3)*10)/10});if(k==='list')return addItem({kind:k,title:'قائمة مهام',list:[{t:'',done:false}]});
   if(k==='table')return addItem({kind:k,cells:[['','',''],['','',''],['','','']]});
@@ -1318,18 +1289,13 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.key
  const f=[...t.form.querySelectorAll('input:not([type=hidden]):not([type=file]),textarea,select')],i=f.indexOf(t);if(i>=0&&i<f.length-1){e.preventDefault();f[i+1].focus()}},true);
 
 /* ---------- 2) تسلسل الكتاب ---------- */
-SECT.length=0;SECT.push(['home','الرئيسية','#D49A9A'],['vision','رؤيتي','#C5A880'],['worship','عباداتي','#8FA893'],['diary','البلانر واليوميات','#A6A3C2'],['budget','الميزانية','#D6B596'],['people','علاقاتي','#B98FA0'],['hobbies','هواياتي','#97B0B8'],['journal','الجورنال','#BDA58F'],['settings','الإعدادات','#A89F95']);
+SECT.length=0;SECT.push(['home','الرئيسية','#D49A9A'],['vision','رؤيتي','#C5A880'],['worship','عباداتي','#8FA893'],['diary','المفكرة واليوميات','#A6A3C2'],['budget','الميزانية','#D6B596'],['people','علاقاتي','#B98FA0'],['hobbies','هواياتي','#97B0B8'],['journal','الجورنال','#BDA58F'],['settings','الإعدادات','#A89F95']);
 SEQ=(()=>{const s=['home','challenges','vision','worship'];for(let m=0;m<12;m++){s.push('div'+m,'mo'+m);for(let d=1;d<=daysInMonth(2027,m);d++)s.push(dayId(mDate(m,d)))}s.push('budget','people','hobbies','journal','settings');return s})();
 const sec12=id=>/^(div|mo)\d+$|^d\d{8}$|^(diary|planner|months)$/.test(id)?'diary':id==='write'?'journal':id==='challenges'?'home':id==='color'?'hobbies':id==='lusher'?'journal':SECT.some(s=>s[0]===id)?id:'home';
 let lastMonth12=null,moTab='month';
 const monthNow=()=>{const t=today();return t.startsWith('2027')?+t.slice(5,7)-1:(lastMonth12==null?0:lastMonth12)};
 Pages.months=Pages.diary; // فهرس الأشهر القديم صار صفحة مستقلة
-function drawBook(id,pix){const sc=sec12(id),S=seq();
- $('#tabs').innerHTML=SECT.map(t=>`<button class="bt ${t[0]===sc?'on':''}" style="--tc:${t[2]}" data-act="nav" data-id="${t[0]}" ${t[0]===sc?'aria-current="page"':''}>${t[1]}</button>`).join('');
- $('#pgnum').textContent=num(pix+1);
- $('#flipbar').innerHTML=`<div class="fb-in"><button class="fb" data-act="flipPrev" ${S[pix-1]?'':'disabled'}>▶ الصفحة السابقة</button><button class="fb mid" data-act="toc" aria-label="فهرس الدفتر">☰</button><button class="fb" data-act="flipNext" ${S[pix+1]?'':'disabled'}>الصفحة التالية ◀</button></div>`;
- $('#btn-theme').innerHTML=icon(DB.settings.theme==='dark'?'sun':'moon');
- if(typeof bookDraw==='function')bookDraw(id,pix)}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 function render(){
  const mm=location.hash.match(/^#\/(\w+)/);let id=mm?mm[1]:'home';
  if(id==='diary'||id==='planner')id='div'+monthNow(); // دخول القسم = فاصل الشهر (دون تعديل العنوان، فبعض المعاينات تمنع history API)
@@ -1341,17 +1307,8 @@ function render(){
  if(changed)window.scrollTo(0,0);else window.scrollTo(0,y);
  if(dir){el.classList.remove('fn','fp');void el.offsetWidth;el.classList.add(dir)}
  lastId=id;lastIx=pix}
-function route12(el,id){let m;
- if(m=id.match(/^mo(\d+)$/)){const k=+m[1];if(k>=0&&k<12)return moPage(el,k)}
- routePage(el,id);
- if(m=id.match(/^div(\d+)$/)){const k=+m[1],q=s=>el.querySelector(s);
-  const st=q('[data-act=nav][data-id^="d2027"]');if(st){st.dataset.id='mo'+k;st.textContent='نظرة الشهر وأولوياته ←'}
-  const pl=q('[data-act=mdPlanner]');if(pl){pl.dataset.act='nav';pl.dataset.id=dayId(mDate(k,1));pl.textContent=`ابدئي الأيام من ١ ${MONTHS[k]}`}
-  const ix=q('[data-act=nav][data-id=diary]');if(ix)ix.dataset.id='months'}
- else if(m=id.match(/^d2027(\d\d)\d\d$/)){const k=+m[1]-1,w=el.querySelector('[data-act=dayWrite]');if(typeof lchCard==='function'){const ds=id.slice(1,5)+'-'+id.slice(5,7)+'-'+id.slice(7,9),lh=lchCard(ds);if(lh)el.insertAdjacentHTML('afterbegin',lh)}
-  if(w)w.insertAdjacentHTML('beforebegin',`<button class="btn sm ghost" data-act="nav" data-id="mo${k}">📅 التقويم والأولويات</button>`);
-  const e=el.querySelector('[data-act=stkOpen]');if(e){e.textContent='✨ إيموجي';e.insertAdjacentHTML('afterend','<button class="btn sm ghost" data-act="svgOpen">🎨 ستيكرات فنية</button><button class="btn sm ghost" data-act="itArrange">🧩 ترتيب العناصر</button>')}}}
-/* نظرة الشهر: التقويم والأولويات + الأسبوع والعادات والمزاج (وظائف البلانر كلها محفوظة) */
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
+/* نظرة الشهر: التقويم والأولويات + الأسبوع والعادات والمزاج (وظائف المفكرة كلها محفوظة) */
 function moPage(el,m){pMonth=m;const T=[['month','نظرة الشهر وأولوياته'],['week','الأسبوع'],['habits','العادات'],['mood','المزاج']],t=today(),days=daysInMonth(2027,m);
  if(!wStart||(wStart.slice(0,7)!==mKey(m)&&addDays(wStart,6).slice(0,7)!==mKey(m)))wStart=weekStartOf(t.startsWith(mKey(m))?t:mDate(m));
  el.innerHTML=`<div class="row between"><div><h1>نظرة على ${MONTHS[m]} ٢٠٢٧</h1><small class="sub">${esc(hijRange(m).t)}</small></div><div class="row"><button class="btn sm ghost" data-act="nav" data-id="div${m}">فاصل الشهر</button><button class="btn sm" data-act="nav" data-id="${dayId(mDate(m,1))}">ابدئي من ١ ${MONTHS[m]} ←</button></div></div>
@@ -1381,12 +1338,7 @@ function pCard(p){const P=pp(),ms=P.memories.filter(m=>m.people.includes(p.id)),
  ${more?`<details><summary class="sub" style="cursor:pointer">المزيد عنه/عنها</summary>${more}</details>`:''}
  <p class="sub">🖼 ${num(ms.length)} ذكرى</p>${es.slice(0,2).map(e=>`<p class="sub">🎈 ${esc(e.title)} · ${fmtDate(e.date,{day:'numeric',month:'short'})}</p>`).join('')}
  <div class="row"><button class="btn sm ghost" data-act="perEdit" data-id="${p.id}">تعديل</button><button class="btn sm ghost" data-act="perDel" data-id="${p.id}">حذف</button><button class="btn sm ghost" data-act="memAdd" data-p="${p.id}">+ ذكرى</button><button class="btn sm ghost" data-act="evAdd" data-p="${p.id}">+ مناسبة</button></div></div>`}
-function rPeople12(b){const P=pp();
- b.innerHTML=PGROUPS.map(([g,t])=>{const L=P.list.filter(p=>gOf(p)===g);return `<section style="margin-bottom:24px"><div class="row between" style="margin-bottom:10px"><h2>${t} <small class="sub">(${num(L.length)})</small></h2><button class="btn sm" data-act="perAdd" data-g="${g}">+ إضافة شخص</button></div>
-  ${L.length?`<div class="grid">${L.map(pCard).join('')}</div>`:`<div class="empty">لا أحد في قائمة «${t}» بعد، اضغطي «إضافة شخص».</div>`}</section>`}).join('')+
- `<details class="card" style="margin-top:8px"><summary>أشخاص أفتقدهم</summary><div id="r-mis" style="margin-top:10px"></div></details>
- <details class="card" style="margin-top:12px"><summary>كيف أعتني بعلاقاتي؟</summary><div id="r-care" style="margin-top:10px"></div></details>`;
- rMissed($('#r-mis'));rCare($('#r-care'))}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 function rEvWeek(b){b.innerHTML='<h2>المناسبات</h2><div id="r-ev"></div><h2 style="margin-top:24px">مبادرة الأسبوع</h2><div id="r-wk"></div>';rEv($('#r-ev'));rWeek($('#r-wk'))}
 Object.assign(Actions,{rTab12:a=>{rTab12=a.dataset.t;render()},
  perAdd:a=>UI.form('إضافة شخص',perF12(),{group:a.dataset.g||'family'},v=>{pp().list.push({id:uid(),...v});save();render()}),
@@ -1522,12 +1474,7 @@ const ILL=[
 const illSVG=(m,C)=>{const I=ILL[m];let i=0;
  return `<svg class="ill" viewBox="-140 -140 280 280" role="group" aria-label="رسمة ${I.n}، اضغطي على أي جزء لتلوينه">${I.r.map(([d,g,tf])=>{const id='r'+(i++);return `<path data-act="mandPaint" data-r="${id}" data-g="${g}" d="${d}" ${tf?`transform="${tf}"`:''} tabindex="0" role="button" aria-label="جزء من الرسمة" ${C[id]?`style="fill:${C[id]}"`:''}/>`}).join('')}<g class="dec">${I.d.map(d=>`<path d="${d}"/>`).join('')}</g></svg>`};
 PHR.splice(0,12,'دفءُ البدايات: كوبٌ ساخن وخطوةٌ صغيرة تكفيان.','يُزهر اللوز في عزّ البرد؛ للأمل موعدٌ لا يخطئ.','ازرعي نيّتكِ اليوم، وسيُزهر الربيع في قلبكِ.','للمطر حكمة: يغسل التعب ويُنبت الأحلام.','خفّي كالفراشة؛ التغيير الجميل لا يحتاج ضجيجاً.','اتركي الشمس تدخل، وامنحي نفسكِ إشراقة.','أبحري بهدوء؛ فالموج يعرف طريقه إلى الشاطئ.','كوني كدوّار الشمس: التفتي دائماً نحو النور.','كتابٌ وقهوة ووقتٌ لنفسكِ؛ ترفٌ يستحقه قلبكِ.','تساقط الأوراق درسٌ في التخلّي بجمال.','في سكون الليل تولد أصدق الأفكار؛ تأملي النجوم.','اختمي العام بامتنان، واستقبلي القادم بأمل ودفء.');
-function monthDiv(el,m){curMD=m;const k=mKey(m),DV=dy(),ph=DV.phrases[k]||PHR[m],C=DV.colors[k]=DV.colors[k]||{},h=hijRange(m),days=daysInMonth(2027,m),t=today();
- el.innerHTML=`<div class="mdiv"><div class="mhead"><div class="mnum">${num(m+1)}</div><h1 class="mtitle2">${MONTHS[m]}</h1><div class="orn"><i></i>✦<i></i></div><div class="sub">٢٠٢٧ · ${esc(h.t)} ${h.est?'<span class="est">(تقديري)</span>':''}</div>
-  <p class="mphrase">« ${esc(ph)} »</p><button class="btn sm ghost" data-act="phEdit">✎ عبارتي الخاصة</button></div>
-  <div><div class="plate" style="--mt:${ILL[m].t}">${illSVG(m,C)}<div class="mtheme">${ILL[m].n} · اختاري لوناً ثم اضغطي على أي جزء</div></div>${paletteHTML()}</div></div>
- <div class="row" style="margin:18px 0 8px"><button class="btn" data-act="nav" data-id="${dayId(mDate(m,1))}">ابدئي الشهر ← ١ ${MONTHS[m]}</button><button class="btn ghost" data-act="mdPlanner">عرضه في البلانر</button><button class="btn ghost" data-act="nav" data-id="diary">فهرس اليوميات</button></div>
- <div class="chips" aria-label="أيام الشهر">${Array.from({length:days},(_,i)=>{const s=mDate(m,i+1);return `<button class="dchip ${s===t?'on':''} ${dayHas(s)?'has':''}" data-act="nav" data-id="${dayId(s)}">${num(i+1)}</button>`}).join('')}</div>`}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 /* فرشاة التلوين للرسمات: ١ = جزء، ٢ = كل الأجزاء من النوع نفسه، ٣ = الرسمة كاملة */
 Actions.mandPaint=a=>{const k=mKey(curMD),DV=dy(),C=DV.colors[k]=DV.colors[k]||{},r=a.dataset.r,svg=a.closest('svg');let ids;
  if(/^r\d+$/.test(r)){const all=[...svg.querySelectorAll('path[data-r]')];ids=mandBrush==='3'?all.map(p=>p.dataset.r):mandBrush==='2'?all.filter(p=>p.dataset.g===a.dataset.g).map(p=>p.dataset.r):[r]}
@@ -1670,7 +1617,7 @@ function monthDiv(el,m){curMD=m;const k=mKey(m),DV=dy(),ph=DV.phrases[k]||PHR[m]
   <p class="mphrase">« ${esc(ph)} »</p><button class="btn sm ghost" data-act="phEdit">✎ عبارتي الخاصة</button></div>
   <div><div class="plate" style="--mt:${S.t}">${img?`${IMG.tag(img,'mimg')}`:artSVG(S.f(),C,k,!blank).replace('<svg ','<svg data-def="'+(blank?'':'1')+'" ')}<div class="mtheme">${img?'صورتكِ المخصصة':esc(S.n)+' · اختاري لوناً ثم اضغطي على أي جزء'}</div>
   <div class="row" style="justify-content:center;margin-top:6px">${img?`<button class="btn sm ghost" data-act="mImg">🖼 تغيير الصورة</button><button class="btn sm ghost" data-act="mImgOff">↩ العودة للرسمة</button>`:`<button class="btn sm ghost" data-act="mImg">🖼 رفع صورة بدلاً من الرسمة</button><button class="btn sm ghost" data-act="ilBlank">${blank?'🎨 عرض ألوان الفنان':'⚪ العودة للصفحة البيضاء'}</button>`}</div></div>${img?'':paletteHTML()}</div></div>
- <div class="row" style="margin:18px 0 8px"><button class="btn" data-act="nav" data-id="${dayId(mDate(m,1))}">ابدئي الشهر ← ١ ${MONTHS[m]}</button><button class="btn ghost" data-act="mdPlanner">عرضه في البلانر</button><button class="btn ghost" data-act="nav" data-id="diary">فهرس اليوميات</button></div>
+ <div class="row" style="margin:18px 0 8px"><button class="btn" data-act="nav" data-id="${dayId(mDate(m,1))}">ابدئي الشهر ← ١ ${MONTHS[m]}</button><button class="btn ghost" data-act="mdPlanner">عرضه في المفكرة</button><button class="btn ghost" data-act="nav" data-id="diary">فهرس اليوميات</button></div>
  <div class="chips" aria-label="أيام الشهر">${Array.from({length:days},(_,i)=>{const s=mDate(m,i+1);return `<button class="dchip ${s===t?'on':''} ${dayHas(s)?'has':''}" data-act="nav" data-id="${dayId(s)}">${num(i+1)}</button>`}).join('')}</div>`}
 
 /* ---------- مكتبة التلوين ---------- */
@@ -1753,13 +1700,7 @@ const lchWeekNo=ws=>Math.round((parseYmd(ws)-parseYmd('2026-12-26'))/864e5/7);
 const lchStage=ws=>((lchWeekNo(ws)%8)+8)%8;
 function lchSw(P,n,ws,key,single){const W=lchData().weeks[ws]||{},L=(W.picks||{})[key]||[],i=L.indexOf(n),hex=P[n];
  return `<div class="lchi"><span class="lchn">${num(n)}</span><button type="button" class="swatch lchs${hex==='#F7F7F5'?' lchw':''}${i>=0?' picked':''}" style="--swatch-color:${hex}" data-act="lchPick" data-w="${ws}" data-k="${key}" data-n="${n}" ${single?'data-s="1"':''} data-hex="${hex}" aria-pressed="${i>=0}" aria-label="اللون ${n}${i>=0?'، اختيار رقم '+(i+1):''}"></button><span class="lcho">${i>=0?num(i+1):''}</span></div>`}
-function lchCard(s){const ws=weekStartOf(s);if(!(s===ws||s==='2027-01-01'))return '';
- const w=s==='2027-01-01'?'2026-12-26':ws,st=lchStage(w),S=LCH_STAGES[st],P=testPalettes[S.pal];let body='';
- if(S.kind==='gray')body=`<div class="lch-gray">${Object.keys(LCH_GRAY).map(n=>`<div style="grid-row:${LCH_GRAY[n][0]};grid-column:${LCH_GRAY[n][1]}">${lchSw(P,+n,w,'g')}</div>`).join('')}</div>`;
- else if(S.kind==='eight')body=`<div class="lch-eight"><div>${LCH_L.map(n=>lchSw(P,n,w,'g')).join('')}</div><div>${LCH_R.map(n=>lchSw(P,n,w,'g')).join('')}</div></div>`;
- else if(S.kind==='basic')body=`<div class="lch-row">${[1,2,3,4].map(n=>lchSw(P,n,w,'all')).join('')}</div><p class="sub" style="text-align:center;margin:10px 0 4px">اختاري من كل زوج لوناً واحداً</p><div class="lch-pairs">${LCH_PAIRS.map(([a,b])=>`<div class="lch-row">${lchSw(P,a,w,a+'-'+b,1)}${lchSw(P,b,w,a+'-'+b,1)}</div>`).join('')}</div>`;
- else body=`<div class="lch-row">${[1,2,3,4].map(n=>lchSw(P,n,w,'g')).join('')}</div>`;
- return `<div class="card lch" data-lch="${w}"><div class="row between"><h3>🎨 اختبار الألوان الأسبوعي</h3><span class="pill">المرحلة ${num(st+1)} من ${num(8)}</span></div><p class="sub">بداية أسبوع جديد: ${S.t}. اضغطي على الألوان بالترتيب الذي تفضلينه؛ يظهر رقم اختيارك بجانب اللون ويُحفظ تلقائياً.</p>${body}</div>`}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 Actions.lchPick=a=>{const w=a.dataset.w,k=a.dataset.k,n=+a.dataset.n,D=lchData(),W=D.weeks[w]=D.weeks[w]||{picks:{}};const L=W.picks[k]=W.picks[k]||[],i=L.indexOf(n);
  if(a.dataset.s)W.picks[k]=i>=0?[]:[n];else if(i>=0)L.splice(i,1);else L.push(n);save();
  const card=a.closest('.lch');if(card){const h=lchCard(w==='2026-12-26'?'2027-01-01':w);const t=document.createElement('div');t.innerHTML=h;card.replaceWith(t.firstElementChild)}};
@@ -1838,26 +1779,7 @@ const LDTXT={p5:['تشعرين بقدر جيد من الانتماء والهد�
  p7:['طاقتك ونشاطك حاضران، وتميلين إلى الفعل والتجربة.','نشاطك في مستوى متوازن؛ تتحركين وتستريحين بالتناوب.','قد تكون الطاقة أقل أو أثقل هذا الأسبوع؛ يستحق جسدك وقتاً للراحة قبل أي اندفاع جديد.'],
  p8:['توقعاتك للمستقبل متفائلة، وتجدين في الغد ما يستحق الانتظار.','تنظرين إلى المستقبل بتوازن بين الأمل والواقعية.','قد تكون التوقعات أثقل أو أكثر قلقاً هذا الأسبوع؛ جزّئي المستقبل إلى خطوات صغيرة وقريبة.']};
 const lsOrdUniq=a=>[...new Set(a)];
-function lsCompute(d){const g=d.pages.grey,e1=d.pages.eight1,e2=d.pages.eight2,f=d.pages.forms,cnt={},rank=lsRk(d),dimRank={};
- ['p4','p5','p6','p7','p8'].forEach(k=>{const c={1:0,2:0,3:0,4:0};d.pages[k].picks.forEach(n=>c[n]++);cnt[k]=c});rank.forEach((id,i)=>dimRank[id]=i+1);
- const dimOrder=LDIM.map(x=>x[0]).sort((a,b)=>dimRank[a]-dimRank[b]),dom=dimOrder[0],rej=dimOrder[3];
- const lvl=id=>dimRank[id]<=2?0:dimRank[id]===3?1:2;
- const romans=['p4','p5','p6','p7','p8'].map(k=>{const c=cnt[k],cols=[[],[],[],[]];[1,2,3,4].forEach(n=>cols[3-c[n]].push(n));return cols.map(a=>a.join(','))});
- const mid1=lsRest(d,'eight1'),mid2=lsRest(d,'eight2'),fm=lsRest(d,'forms'),gr=lsRest(d,'grey');
- const want=lsOrdUniq([...e2.plus.slice(0,2),...e1.plus.slice(0,2)]),A=[];
- want.forEach(c=>A.push(`<b>${LCN[c]}</b>: ${LTXT.need[c]}`));
- if(e1.plus.concat(e2.plus).some((c,i,a)=>a.indexOf(c)!==i))A.push('تكرار بعض الألوان المريحة في الجولتين يدل على أن هذه الحاجات ثابتة وحقيقية وليست عارضة.');
- A.push(`في الأشكال، كان الأكثر راحة لك: ${f.plus.map(n=>`الشكل ${ar(n)} (${LFORM[n]})`).join(' ثم ')}.`);
- A.push(`في الرماديات، ارتحتِ إلى ${g.plus.map(n=>`${ar(n)} (${LGREY[n]})`).join(' ثم ')}.`);
- if(d.pink!==null)A.push(`اللون الذي تحبين أن تريه بجانب الزهري هو <b>${LCN[d.pink]}</b>، وهو يشير إلى ما يطمئنك في لحظات القرب: ${LTXT.need[d.pink]}`);
- const B=lsOrdUniq([...mid2,...mid1]).map(c=>`<b>${LCN[c]}</b>: ${LTXT.mid[c]}`);
- const C=[...e2.minus,...e1.minus.filter(c=>!e2.minus.includes(c))].map(c=>`<b>${LCN[c]}</b>: ${LTXT.strain[c]}`);
- C.push(`في الرماديات تجنّبتِ ${g.minus.map(n=>`${ar(n)} (${LGREY[n]})`).join(' و')}، وفي الأشكال ${f.minus.map(n=>`الشكل ${ar(n)} (${LFORM[n]})`).join(' و')}.`);
- const dimsL=LDIM.map(([id,nm])=>`<b>${nm}</b> — المرتبة ${ar(dimRank[id])} من ٤: ${LDTXT[id][lvl(id)]}`);
- const cmp=[];['0','1','2','3','4','5','6','7'].forEach(s=>{const c=+s,pos=e=>e.plus.includes(c)?'+':e.minus.includes(c)?'−':'=',a=pos(e1),b=pos(e2);if(a!==b)cmp.push(`<b>${LCN[c]}</b> انتقل من «${a}» في بداية الاختبار إلى «${b}» في نهايته.`)});
- if(!cmp.length)cmp.push('جاءت اختياراتك في الجولة الثانية مطابقة للأولى؛ وهذا يدل على ثبات حالتك الشعورية خلال الاختبار.');else cmp.unshift('اختلفت مواضع بعض الألوان بين الجولتين، وهو أمر طبيعي يعكس تغيّر الحالة أثناء هدوئك مع الاختبار:');
- return {cnt,dom,rej,dimRank,romans,rankIds:rank,sheet:{grey:{plus:g.plus,minus:g.minus,rest:gr},e1:{plus:e1.plus,mid:mid1,minus:e1.minus},e2:{plus:e2.plus,mid:mid2,minus:e2.minus},forms:{plus:f.plus,mid:fm,minus:f.minus},pink:d.pink},
-  sections:[['رغبتك الأساسية وما تحتاجينه بشدة هذا الأسبوع',A],['وضعك الواقعي وكيف تتعاملين مع يومك حالياً',B],['مصادر الضغط أو الإرهاق النفسي',C],['قراءة الأبعاد الأربعة لحالتك',dimsL],['مقارنة بداية الاختبار بنهايته',cmp]]}}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 const LQ=['كيف شعرتُ بصدق هذا الأسبوع؟','ما الذي جعلني أشعر بالراحة؟','ما الذي استنزف طاقتي؟','هل كان هناك شيء أحتاجه ولم أحصل عليه؟','ما الشيء الواحد الذي أريد تغييره الأسبوع القادم؟','ما الشيء الذي أشعر بالامتنان له اليوم؟'];
 const lsSw=(hex,n)=>`<span class="lsm" style="background-color:${hex}" title="${n}"></span>`;
 const lsNums=(a,pal)=>a.map(n=>`<span class="lsnm">${ar(n)}</span>`).join('')||'—';
@@ -1911,13 +1833,7 @@ reg('lusher',el=>{const D=LD(),d=D.draft;
  el.innerHTML=`<div class="lwrap">${LSHEAD}${tabs}${body}</div>`;
  $$('[data-ln]',el).forEach(t=>{if(!t.readOnly)t.oninput=e=>{const dd=LD().draft;if(dd){dd.notes=dd.notes||{};dd.notes[t.dataset.ln]=e.target.value;save()}}})});
 /* ---------- السجل والمقارنة ---------- */
-function lsHistHTML(D){const S=D.sessions.slice().sort((a,b)=>b.at.localeCompare(a.at));if(!S.length)return `<div class="empty">لا توجد جلسات محفوظة بعد. أنجزي فحصاً واحفظيه ليظهر هنا.</div>`;
- const P8=testPalettes.eightColor,asc=S.slice().reverse().slice(-10);
- const heat=`<h3 style="margin-top:18px">تغيّر تفضيلاتك اللونية (الجولة الثانية)</h3><div class="lsscroll"><table class="lst"><thead><tr><th></th>${asc.map(s=>`<th>أ${ar(s.week)}</th>`).join('')}</tr></thead><tbody>${[1,2,3,4,5,6,7,0].map(c=>`<tr><th>${LCN[c]} <span class="lsm" style="background-color:${P8[c]}"></span></th>${asc.map(s=>{const e=s.pages.eight2,v=e.plus.includes(c)?'+':e.minus.includes(c)?'−':'=';return `<td>${v==='+'?`<span class="lsm big" style="background-color:${P8[c]}" title="مريح"></span>`:v==='='?`<span class="lsm big ring" style="border-color:${P8[c]}" title="وسط"></span>`:'<span class="sub" title="غير مريح">×</span>'}</td>`}).join('')}</tr>`).join('')}</tbody></table></div><p class="sub">مربع ممتلئ = مريح، مربع بإطار = وسط، × = غير مريح.</p>`;
- const W=Math.max(280,asc.length*60),Hh=170,x=i=>asc.length>1?30+i*(W-60)/(asc.length-1):W/2,y=r=>20+(r-1)*(Hh-40)/3;
- const lines=LDIM.map(([id,n,c])=>[id,n.split(' ')[0],c]).map(([id,n,c])=>{const pts=asc.map((s,i)=>`${x(i).toFixed(0)},${y(lsRk(s).indexOf(id)+1).toFixed(0)}`);return `<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${pts.join(' ')}"/>${pts.map(p=>`<circle cx="${p.split(',')[0]}" cy="${p.split(',')[1]}" r="3.5" fill="${c}"/>`).join('')}`}).join('');
- const chart=`<h3 style="margin-top:18px">ترتيب الصفحات الأربع عبر الأسابيع</h3><div class="lsscroll"><svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="رسم بياني لترتيب المجموعات">${[1,2,3,4].map(r=>`<line x1="12" x2="${W-12}" y1="${y(r)}" y2="${y(r)}" stroke="#E4E1DA"/><text x="4" y="${y(r)+4}" font-size="10" fill="#8A8A8A">${r}</text>`).join('')}${lines}${asc.map((s,i)=>`<text x="${x(i)}" y="${Hh-4}" font-size="10" text-anchor="middle" fill="#8A8A8A">أ${s.week}</text>`).join('')}</svg></div><p class="sub">١ = الأفضل. الأزرق: الانتماء، الأخضر: تنظيم الذات، البرتقالي: النشاط، الأصفر: التوقعات.</p>`;
- return `<div class="grid">${S.map(s=>`<div class="card"><div class="row between"><h3>الأسبوع ${ar(s.week)}</h3><span class="sub">${lsDT(s.at)}</span></div><div class="lsmini" style="margin:8px 0">${s.pages.eight1.plus.map(c=>`<span style="background-color:${P8[c]}"></span>`).join('')}<small class="sub" style="margin-inline:8px">الأكثر راحة</small>${s.pages.eight1.minus.map(c=>`<span style="background-color:${P8[c]};opacity:1"></span>`).join('')}<small class="sub" style="margin-inline:8px">غير مريحة</small></div><div class="row"><button class="btn sm" data-act="lsOpen" data-id="${s.id}">فتح التقرير</button><button class="btn sm ghost" data-act="lsDel" data-id="${s.id}">حذف</button></div></div>`).join('')}</div>${heat}${chart}`}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 function lsOpenHTML(D){const s=D.sessions.find(x=>x.id===LV.open);if(!s){LV.open=null;return lsHistHTML(D)}return `<div class="row between lsbar"><button class="btn sm ghost" data-act="lsOpenClose">→ سجل الأسابيع</button><span class="sub">الأسبوع ${ar(s.week)} · ${lsDT(s.at)}</span></div>`+lsReportHTML(s,lsCompute(s),true)}
 /* ---------- الأفعال ---------- */
 function lsWinUpdate(d,k){const P=d.pages[k],r=P.picks.length,T=i=>i*(LRH+LGAP),H=6*LRH+5*LGAP,t=$('#lwt'),b=$('#lwb');if(!t)return;t.classList.remove('enter');b.classList.remove('enter');t.style.height=Math.max(0,T(r)-5)+'px';b.style.top=(T(r)+LRH+5)+'px';b.style.height=Math.max(0,H-(T(r)+LRH+5))+'px'}
@@ -2001,7 +1917,7 @@ function lsHistHTML(D){const S=D.sessions.slice().sort((a,b)=>b.at.localeCompare
  const lines=LDIM.map(([id,n,c])=>[id,n.split(' ')[0],c]).map(([id,n,c])=>{const pts=asc.map((s,i)=>`${x(i).toFixed(0)},${y(lsRk(s).indexOf(id)+1).toFixed(0)}`);return `<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${pts.join(' ')}"/>${pts.map(p=>`<circle cx="${p.split(',')[0]}" cy="${p.split(',')[1]}" r="3.5" fill="${c}"/>`).join('')}`}).join('');
  const chart=`<h3 style="margin-top:18px">ترتيب الصفحات الأربع عبر الأسابيع</h3><div class="lsscroll"><svg viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" role="img" aria-label="رسم بياني لترتيب المجموعات">${[1,2,3,4].map(r=>`<line x1="12" x2="${W-12}" y1="${y(r)}" y2="${y(r)}" stroke="#E4E1DA"/><text x="4" y="${y(r)+4}" font-size="10" fill="#8A8A8A">${r}</text>`).join('')}${lines}${asc.map((s,i)=>`<text x="${x(i)}" y="${Hh-4}" font-size="10" text-anchor="middle" fill="#8A8A8A">أ${s.week}${lb[i]}</text>`).join('')}</svg></div><p class="sub">١ = الأفضل. الأزرق: الانتماء، الأخضر: تنظيم الذات، البرتقالي: النشاط، الأصفر: التوقعات.</p>`;
  return `<div class="grid">${S.map(s=>`<div class="card"><div class="row between"><h3>الأسبوع ${ar(s.week)}</h3><span class="sub">${lsDT(s.at)}</span></div><div class="lsmini" style="margin:8px 0">${s.pages.eight1.plus.map(c=>`<span style="background-color:${P8[c]}"></span>`).join('')}<small class="sub" style="margin-inline:8px">الأكثر راحة</small>${s.pages.eight1.minus.map(c=>`<span style="background-color:${P8[c]};opacity:1"></span>`).join('')}<small class="sub" style="margin-inline:8px">غير مريحة</small></div><div class="row"><button class="btn sm" data-act="lsOpen" data-id="${s.id}">فتح التقرير</button><button class="btn sm ghost" data-act="lsDel" data-id="${s.id}">حذف</button></div></div>`).join('')}</div>${heat}${chart}`}
- (()=>{const cv=document.getElementById('cv');if(cv&&!cv.querySelector('.bg-write')){const t=document.createElement('textarea');t.className='bg-write';t.placeholder='اكتبي هنا عن يومك وحياتك...';t.style.cssText='position:absolute;inset:0;width:100%;height:100%;background:transparent;border:none;outline:none;resize:none;padding:24px 28px;font:inherit;line-height:32px;color:inherit;z-index:0';t.value=localStorage.getItem('bg_'+curDay)||'';t.oninput=()=>{localStorage.setItem('bg_'+curDay,t.value)};cv.prepend(t)}})();
+ /* (حُذفت طبقة الكتابة .bg-write المكررة؛ تبقى .dwrite المرتبطة بـ DB.data.dayText) */
 
 /* ===================== END OF PART 18 ===================== */
 /* ===================== PART 19: تقوية حقول الكتابة في صفحات اليوم (Safari) ===================== */
@@ -2020,7 +1936,7 @@ function lsHistHTML(D){const S=D.sessions.slice().sort((a,b)=>b.at.localeCompare
 .cv .dwrite::placeholder{color:var(--tx2);opacity:.75}
 @media print{.cv .dwrite{overflow:visible;color:#111!important}}`;document.head.appendChild(s)})();
 function ensureDayWrite(){const cv=document.getElementById('cv');if(!cv||cv.querySelector(':scope>.dwrite')||typeof curDay==='undefined'||!curDay)return;
- const T=data('dayText',{}),t=document.createElement('textarea'),day=curDay;t.className='dwrite';t.setAttribute('aria-label','يومياتي لهذا اليوم');t.dir='auto';t.placeholder='اكتبي هنا عن يومك...';t.value=T[day]||'';
+ const T=data('dayText',{}),t=document.createElement('textarea'),day=curDay;t.className='dwrite';t.setAttribute('aria-label','يومياتي لهذا اليوم');t.dir='auto';t.placeholder='اكتبي هنا عن يومك...';if(!T[day]){try{const o=localStorage.getItem('bg_'+day);if(o){T[day]=o;save()}}catch(e){}}t.value=T[day]||'';
  t.addEventListener('input',()=>{const D=data('dayText',{});if(t.value)D[day]=t.value;else delete D[day];save()});cv.prepend(t)}
 new MutationObserver(()=>{if(document.getElementById('cv'))ensureDayWrite()}).observe(document.body,{childList:true,subtree:true});
 ensureDayWrite();
@@ -2050,7 +1966,7 @@ const LPT={
  e:'أنتِ في جوهركِ إنسانة تبدأ ولا تنتظر أن يبدأ غيرها. ترين الحياة مساحة تُصنع فيها الأشياء لا تُنتظر، وتشعرين بالراحة حين تكونين صاحبة القرار وتعرفين وجهتكِ. استقلالكِ ليس عناداً بل حاجة عميقة إلى أن تشعري بأن خطواتكِ نابعة منكِ لا مفروضة عليكِ. وتحت هذه الصلابة الظاهرة رغبة صادقة في أن تُرَي وتُقدَّر لما تبذلينه فعلاً، لا لما تُظهرينه فقط.',
  s:'المبادرة، والشجاعة في اتخاذ القرار، والقدرة على فتح طرق جديدة حيث لا يجرؤ غيركِ. لديكِ وضوح في الهدف وسرعة في التحرك، وتحفّزين من حولكِ بمجرد رؤيتهم لإصراركِ واعتمادكِ على نفسكِ.',
  c:'قد يدفعكِ الاستقلال إلى حمل كل شيء وحدكِ ورفض المساعدة، وقد يبدو إصراركِ أحياناً تصلباً أو قلة إصغاء. الاستعجال في البدء قد يجعلكِ تتركين الأمور قبل أن تنضج، وقد تقسين على نفسكِ حين لا تبلغين ما رسمتِه. تذكّري أن الاستعانة بغيركِ قوة لا ضعف.',
- p:'اختاري لكل أسبوع هدفاً رئيسياً واحداً واضحاً بدل قائمة طويلة، واكتبيه في صفحة الأسبوع. تناسبكِ المهام التي تبدئينها بنفسكِ، فابدئي يومكِ بأهم خطوة قبل أي شيء آخر. خصصي في بلانركِ وقتاً ثابتاً للراحة والتأمل لأن اندفاعكِ يستهلك طاقتكِ بسرعة، واستخدمي ركن الامتنان لتلاحظي ما أنجزتِه لا ما لم تنجزيه بعد.'},
+ p:'اختاري لكل أسبوع هدفاً رئيسياً واحداً واضحاً بدل قائمة طويلة، واكتبيه في صفحة الأسبوع. تناسبكِ المهام التي تبدئينها بنفسكِ، فابدئي يومكِ بأهم خطوة قبل أي شيء آخر. خصصي في مفكرتكِ وقتاً ثابتاً للراحة والتأمل لأن اندفاعكِ يستهلك طاقتكِ بسرعة، واستخدمي ركن الامتنان لتلاحظي ما أنجزتِه لا ما لم تنجزيه بعد.'},
 2:{t:'الوسيطة الحانية',
  e:'أنتِ إنسانة تلتقط ما يشعر به الآخرون قبل أن يقولوه، وتبحثين في كل علاقة وموقف عن التوازن والانسجام. ترين الحياة شراكة وتعاوناً، وتجدين راحتكِ حين تكونين قريبة من أشخاص تثقين بهم. حساسيتكِ ليست ضعفاً بل نوع من الذكاء العاطفي يجعلكِ صبورة ومنصتة وقادرة على التقريب بين الناس.',
  s:'الإصغاء العميق، والدبلوماسية، والقدرة على فهم وجهات النظر المختلفة. تجيدين العمل ضمن فريق وبناء علاقات دافئة طويلة الأمد، ولديكِ ذوق ولمسة رقيقة في التفاصيل تجعل المكان والناس أهدأ بوجودكِ.',
@@ -2065,7 +1981,7 @@ const LPT={
  e:'أنتِ إنسانة تبني حياتها حجراً فوق حجر وتفضّل الأرض الصلبة على الوعود البراقة. تحتاجين إلى النظام والوضوح والاعتماد على ما هو مجرَّب، وتشعرين بالأمان حين تعرفين ما أمامكِ. جديتكِ ووفاؤكِ يجعلان من حولكِ يطمئنون إليكِ، وصبركِ يوصلكِ إلى ما يستسلم غيركِ قبل بلوغه.',
  s:'الانضباط، والمسؤولية، والدقة، والقدرة على التنظيم ومتابعة التفاصيل حتى النهاية. أنتِ جديرة بالثقة وعملية، وتحوّلين الأفكار إلى خطط وخطوات قابلة للتنفيذ، ولا تتراجعين بسهولة أمام الصعوبات.',
  c:'قد يتحول حرصكِ إلى تشدد أو خوف من التغيير، وقد تضغطين على نفسكِ بمعايير عالية فتقل مساحة المرونة والفرح. وربما صعب عليكِ التفويض أو تقبل أن الأمور لا تسير دائماً بحسب الخطة. جرّبي أن تتركي في يومكِ مساحة للمفاجآت وللراحة بلا إنتاج.',
- p:'البلانر مناسب جداً لطبيعتكِ، فاعتمدي روتيناً ثابتاً للتخطيط الأسبوعي وراجعي الميزانية بانتظام. قسّمي الأهداف الكبيرة إلى خطوات صغيرة مجدولة، لكن اتركي كل يوم نافذة فارغة للراحة أو العفوية. ضعي في أسبوعكِ نشاطاً ممتعاً غير منتج ولو مرة واحدة، فهو يوازن صرامة الجدول.'},
+ p:'المفكرة مناسب جداً لطبيعتكِ، فاعتمدي روتيناً ثابتاً للتخطيط الأسبوعي وراجعي الميزانية بانتظام. قسّمي الأهداف الكبيرة إلى خطوات صغيرة مجدولة، لكن اتركي كل يوم نافذة فارغة للراحة أو العفوية. ضعي في أسبوعكِ نشاطاً ممتعاً غير منتج ولو مرة واحدة، فهو يوازن صرامة الجدول.'},
 5:{t:'الباحثة عن الحرية',
  e:'أنتِ إنسانة تحب الحركة والتنوع والتجربة، وتختنق في الروتين الجامد والقيود الصارمة. ترين الحياة مغامرة مليئة بالاحتمالات، وتتعلمين بالتجربة أكثر من التلقين. فضولكِ ومرونتكِ يجعلانكِ تتأقلمين بسرعة مع التغيير، وتبحثين دائماً عما يوسّع آفاقكِ وحدودكِ.',
  s:'المرونة، والفضول، وسرعة التعلم، والجاذبية الاجتماعية، والقدرة على التكيف مع المواقف الجديدة. لديكِ شجاعة في خوض التجارب، وقدرة على رؤية أكثر من طريق للمشكلة نفسها، وطاقة محبّبة للتجديد.',
@@ -2080,17 +1996,17 @@ const LPT={
  e:'أنتِ إنسانة عميقة التفكير تحب الفهم والتأمل والبحث عن المعنى خلف الظواهر. تحتاجين إلى الهدوء والخصوصية لتعيدي ترتيب أفكاركِ، وترين الحياة لغزاً جميلاً يستحق التحليل. لا تكتفين بالإجابات السطحية، وتنجذبين إلى العلم والروحانيات والكتب وكل ما يوسّع الفهم.',
  s:'التحليل، والعمق، والحدس، وحب المعرفة، والقدرة على التركيز الطويل والعمل المستقل. تملكين نظرة ثاقبة للأمور وحكمة هادئة تجعل رأيكِ مقدّراً حين تتكلمين، وقدرة على إيجاد الجواب بالصبر والبحث.',
  c:'قد تنعزلين أكثر مما ينبغي أو يصعب عليكِ التعبير عن مشاعركِ فيظنكِ الآخرون باردة أو بعيدة. والإفراط في التحليل قد يؤخر القرار ويضخم الشكوك. وربما صعبت عليكِ الثقة بالناس سريعاً. جرّبي أن تشاركي أفكاركِ ولو مع شخص واحد موثوق.',
- p:'ابني في أسبوعكِ فترات هدوء محمية للقراءة والكتابة والتأمل، ولا تجعلي الجدول مزدحماً بالمناسبات الاجتماعية. استخدمي صفحات الكتابة للتفكير بصوت مسموع على الورق، وحدّدي موعداً نهائياً للقرارات حتى لا يطول التحليل. وضعي في بلانركِ نشاطاً اجتماعياً خفيفاً واحداً في الأسبوع يوازن عزلتكِ المحببة.'},
+ p:'ابني في أسبوعكِ فترات هدوء محمية للقراءة والكتابة والتأمل، ولا تجعلي الجدول مزدحماً بالمناسبات الاجتماعية. استخدمي صفحات الكتابة للتفكير بصوت مسموع على الورق، وحدّدي موعداً نهائياً للقرارات حتى لا يطول التحليل. وضعي في مفكرتكِ نشاطاً اجتماعياً خفيفاً واحداً في الأسبوع يوازن عزلتكِ المحببة.'},
 8:{t:'صاحبة الإنجاز والتأثير',
  e:'أنتِ إنسانة طموحة تحب تحقيق النتائج الملموسة وبناء شيء له أثر وقيمة. ترين الحياة ميداناً للجهد والإدارة والتمكّن، وتشعرين بالرضا حين تتحول خططكِ إلى واقع مستقر. لديكِ حسّ قوي بالمسؤولية والمال والسلطة بمعناها المنظم، ورغبة عميقة في أن تكوني قوية ومستقلة وذات قيمة.',
  s:'القيادة العملية، والتنظيم، والقدرة على اتخاذ قرارات حاسمة، وفهم الموارد والمال. أنتِ صبورة في الوصول لأهدافكِ وقادرة على الصمود تحت الضغط، وتملكين حضوراً وثقة تجعل الآخرين يعتمدون عليكِ.',
  c:'قد يجعلكِ الانشغال بالإنجاز تهملين العلاقات والراحة، وقد تقيسين قيمتكِ بما تحققينه فقط. التحكم الزائد أو القسوة على النفس وعلى الآخرين قد يظهر عند الضغط. وربما شعرتِ بأن الراحة ضياع للوقت. تعلّمي أن قيمتكِ ثابتة حتى حين تتوقفين.',
- p:'استفيدي من أقسام الميزانية والأهداف في البلانر لتحويل طموحكِ إلى أرقام وخطوات واضحة، وراجعيها أسبوعياً. اكتبي مع كل هدف سببه الأعمق حتى لا يتحول الإنجاز إلى سباق. خصصي في أسبوعكِ وقتاً للعلاقات والعبادة والترفيه بالجدية نفسها التي تخصصينها للعمل، وامنحي نفسكِ يوم راحة حقيقي.'},
+ p:'استفيدي من أقسام الميزانية والأهداف في المفكرة لتحويل طموحكِ إلى أرقام وخطوات واضحة، وراجعيها أسبوعياً. اكتبي مع كل هدف سببه الأعمق حتى لا يتحول الإنجاز إلى سباق. خصصي في أسبوعكِ وقتاً للعلاقات والعبادة والترفيه بالجدية نفسها التي تخصصينها للعمل، وامنحي نفسكِ يوم راحة حقيقي.'},
 9:{t:'الإنسانية الحكيمة',
  e:'أنتِ إنسانة واسعة القلب ترين الصورة الكبرى وتهتمين بما هو أبعد من نفسكِ. ترين الحياة رحلة عطاء وفهم، وتتعاطفين بسهولة مع الآخرين وتميلين إلى المسامحة والإنصاف. لديكِ حسّ فني وإنساني عميق، وتبحثين عن معنى يتجاوز المكاسب الشخصية.',
  s:'التعاطف، والكرم، والتسامح، والنظرة الشاملة، وقدرة على إلهام الناس والتخفيف عنهم. تملكين خيالاً وحساً جمالياً، وتستطيعين رؤية الجانب الإنساني في أي موقف وتقديم دعم صادق دون حكم.',
  c:'قد تتعلقين بالماضي أو يصعب عليكِ إغلاق فصول انتهت، وقد تتحملين آلام الآخرين أكثر مما يحتمل قلبكِ. وربما أعطيتِ بلا حدود فشعرتِ بخيبة أو استنزاف. والمثالية قد تحزنكِ حين يخالف الواقع صورتكِ عن الأفضل. تعلّمي الإغلاق والتخلي بسلام.',
- p:'ضعي في بلانركِ طقساً أسبوعياً لـ«الإغلاق»: ما الذي أتركه هذا الأسبوع؟ ودوّنيه في صفحات الكتابة. خصصي وقتاً ثابتاً لعمل خيري صغير أو عطاء يشبهكِ، لكن بحدود لا تستنزفكِ. استعيني بركن الامتنان والتلوين والفن للتخفيف، ولا تؤجلي أحلامكِ الشخصية في سبيل رعاية الجميع.'},
+ p:'ضعي في مفكرتكِ طقساً أسبوعياً لـ«الإغلاق»: ما الذي أتركه هذا الأسبوع؟ ودوّنيه في صفحات الكتابة. خصصي وقتاً ثابتاً لعمل خيري صغير أو عطاء يشبهكِ، لكن بحدود لا تستنزفكِ. استعيني بركن الامتنان والتلوين والفن للتخفيف، ولا تؤجلي أحلامكِ الشخصية في سبيل رعاية الجميع.'},
 11:{t:'الملهِمة الحدسية',
  e:'أنتِ إنسانة حدسية شديدة الحساسية، تلتقطين ما وراء الكلام والمواقف، وتحملين طاقة داخلية عالية تدفعكِ نحو معنى أعمق وأسمى. تعيشين بين عالمين: عالم عملي يومي وعالم داخلي غني بالأفكار والصور والمشاعر. وجودكِ يترك أثراً هادئاً ومُلهِماً حتى دون أن تقصدي.',
  s:'الحدس القوي، والإلهام، والحساسية الروحية والفنية، والقدرة على رؤية ما لا يراه غيركِ ومنح الناس الأمل. لديكِ حضور مؤثر وقدرة على توجيه الآخرين بكلمات قليلة صادقة، وخيال خصب وفكر خلاق.',
@@ -2100,12 +2016,12 @@ const LPT={
  e:'أنتِ إنسانة تجمع بين الحلم الكبير والقدرة على التنفيذ، ترين الصورة الواسعة وتعرفين كيف تُبنى لبنة لبنة. تحملين طموحاً يتجاوز الذات نحو أثر دائم، وتجمعين الخيال بالانضباط. لديكِ شعور بأنكِ خُلقتِ لتبني شيئاً ذا قيمة يبقى بعدكِ.',
  s:'التخطيط بعيد المدى، والقدرة على تنظيم المشاريع الكبيرة وجمع الناس والموارد حولها، والانضباط مع الرؤية. تملكين عملية وبصيرة معاً، وصبراً على الأهداف الطويلة، وقدرة على تحويل المثالي إلى ملموس.',
  c:'الأحلام الكبيرة قد تسبب ضغطاً هائلاً وخوفاً من الفشل، وقد تؤجلين البدء لأن المشروع ضخم. والمعايير العالية قد تُنهككِ وتُنهك من حولكِ. وربما شككتِ في قدرتكِ على حمل هذا الحلم. ابدئي صغيراً وتذكّري أن البناء العظيم يبدأ بخطوة.',
- p:'اكتبي رؤيتكِ الكبيرة في ركن الأحلام ثم قسّميها إلى سنوات وأشهر وأسابيع في البلانر، وركّزي على خطوة واحدة فقط لهذا الأسبوع. احتفلي بكل مرحلة صغيرة، ولا تؤجلي الراحة حتى يكتمل المشروع. استعيني بمن يشاركونكِ العمل، فالأحلام الكبيرة تُبنى بالفرق لا بالفرد.'},
+ p:'اكتبي رؤيتكِ الكبيرة في ركن الأحلام ثم قسّميها إلى سنوات وأشهر وأسابيع في المفكرة، وركّزي على خطوة واحدة فقط لهذا الأسبوع. احتفلي بكل مرحلة صغيرة، ولا تؤجلي الراحة حتى يكتمل المشروع. استعيني بمن يشاركونكِ العمل، فالأحلام الكبيرة تُبنى بالفرق لا بالفرد.'},
 33:{t:'المعلّمة الحانية',
  e:'أنتِ إنسانة تحمل حباً عميقاً للناس ورغبة في رفعهم وخدمتهم برفق، وتجدين المعنى في العطاء المخلص والتعليم بالقدوة. ترين الحياة رسالة رعاية وشفاء، وتتحملين المسؤولية بقلب كبير. حضوركِ يبعث الأمان، وكلماتكِ تواسي وتُعلّم في آن واحد.',
  s:'الحنان العميق، والصبر، والقدرة على الاحتواء والإرشاد، وروح الخدمة والتضحية بإخلاص. تملكين قدرة نادرة على ترك أثر طيب في حياة الآخرين، وعلى تحويل الألم إلى حكمة تفيد غيركِ.',
  c:'العطاء الزائد قد يستنزفكِ ويجعلكِ تهملين احتياجاتكِ، وقد تحملين مسؤولية مشاعر الآخرين كلها أو تشعرين بالذنب حين تقولين لا. والمثالية في الرعاية قد تُرهقكِ. تذكّري أن الراعي الذي يتعب لا يستطيع أن يرعى، وأن لكِ حقاً في الراحة.',
- p:'اجعلي في بلانركِ حدوداً واضحة لساعات العطاء وساعات الراحة، وسجلي الثانية بجدية مثل الأولى. خصصي وقتاً للعبادة والهدوء يجدد قلبكِ، وتواصلي مع مقرّبين يرعونكِ كما ترعين. استخدمي دائرة العلاقات لتوزيع اهتمامكِ بتوازن، وركن الامتنان لتتذكري ما يُعطى لكِ أنتِ أيضاً.'}};
+ p:'اجعلي في مفكرتكِ حدوداً واضحة لساعات العطاء وساعات الراحة، وسجلي الثانية بجدية مثل الأولى. خصصي وقتاً للعبادة والهدوء يجدد قلبكِ، وتواصلي مع مقرّبين يرعونكِ كما ترعين. استخدمي دائرة العلاقات لتوزيع اهتمامكِ بتوازن، وركن الامتنان لتتذكري ما يُعطى لكِ أنتِ أيضاً.'}};
 
 /* ---------- نصوص الأشخاص في دائرة العلاقات (صيغة وصفية؛ تُكتب بالمذكر للتعميم وتنطبق على الجنسين) ---------- */
 const LPP={
@@ -2167,17 +2083,12 @@ function lpSel(bd,pre){pre=pre||'lp';const p=/^(\d{4})-(\d{2})-(\d{2})$/.exec(bd
 let lpEdit=false;
 function lpUserCard(){const bd=DB.settings.birthDate,n=lpCalc(bd);
  if(!n||lpEdit)return `<div class="card lpcard" id="lp-card"><h2>اكتشفي رقم مسار حياتكِ</h2><p class="sub">أدخلي تاريخ ميلادكِ ليظهر لكِ رقم مسار حياتكِ وقراءة تأملية عن طبيعتكِ وكيف تخططين لحياتكِ.</p>${lpSel(bd)}<p class="sub" id="lp-err" style="color:#b85c5c"></p>${n&&lpEdit?'<button class="btn sm ghost" data-act="lpCancel">إلغاء</button>':''}</div>`;
- const T=LPT[n],sec=[['🌿','جوهر شخصيتكِ ونظرتكِ للحياة',T.e],['✨','نقاط قوتكِ ومواهبكِ الفطرية',T.s],['🌧','التحديات ونقاط الضعف التي تحتاجين للانتباه لها',T.c],['🗓','كيف تخططين لحياتكِ وتوازنين طاقتكِ في هذا البلانر',T.p]];
+ const T=LPT[n],sec=[['🌿','جوهر شخصيتكِ ونظرتكِ للحياة',T.e],['✨','نقاط قوتكِ ومواهبكِ الفطرية',T.s],['🌧','التحديات ونقاط الضعف التي تحتاجين للانتباه لها',T.c],['🗓','كيف تخططين لحياتكِ وتوازنين طاقتكِ في هذه المفكرة',T.p]];
  return `<div class="card lpcard" id="lp-card"><div class="row between"><h2>رقم مسار حياتكِ: ${num(n)} — ${T.t}</h2><button class="btn sm ghost" data-act="lpEdit">تعديل التاريخ</button></div>
  <p class="sub">${fmtDate(bd,{day:'numeric',month:'long',year:'numeric'})}${n===11||n===22||n===33?' · رقم رئيسي':''}</p>
  ${sec.map(([ic,h,t],i)=>`<h3 style="margin:14px 0 4px">${ic} ${num(i+1)}. ${h}</h3><p style="line-height:1.9;margin:0">${t}</p>`).join('')}
  <p class="sub" style="margin-top:12px">قراءة تأملية في السمات الشائعة المرتبطة بهذا الرقم لتعينكِ على فهم نفسكِ، وليست حكماً أو تنبؤاً بالمستقبل.</p></div>`}
-function lpPersonBox(p){const n=lpCalc(p.birth);if(!n)return '';const T=LPP[n];
- return `<details class="lpbox" open><summary><b>🔢 رقم مسار حياته: ${num(n)}</b></summary>
- <p style="margin:6px 0 2px"><b>🧠 طبيعة شخصيته وطريقة تفكيره</b></p><p style="margin:0 0 8px">${T.n}</p>
- <p style="margin:6px 0 2px"><b>🤝 دليل التعامل معه</b></p>
- <p style="margin:0 0 4px"><b>كيف تتواصلين معه:</b> ${T.talk}</p><p style="margin:0 0 4px"><b>ما يُسعده ويقدّره:</b> ${T.like}</p><p style="margin:0 0 4px"><b>ما يزعجه أو يسبب سوء فهم:</b> ${T.annoy}</p>
- <p class="sub" style="margin:6px 0 0">صياغة عامة تنطبق على الجنسين، وهي قراءة تأملية وليست حكماً قاطعاً.</p></details>`}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 
 /* ---------- ربط بالصفحة الرئيسية والإعدادات وبطاقات الأشخاص دون تعديل الأكواد السابقة ---------- */
 (()=>{const baseHome=Pages.home;Pages.home=function(el){baseHome.apply(this,arguments);el.insertAdjacentHTML('beforeend',lpUserCard())};
@@ -2421,8 +2332,7 @@ async function flush25(){if(!ST25.ready)return true;const json=JSON.stringify(DB
  if(ST25.idbOk){try{await IDB25.put({ts,json});db=true}catch(e){}}
  return ls||db}
 function flushSync25(){if(!ST25.ready)return;clearTimeout(saveTimer);const json=JSON.stringify(DB);lsWrite25(json);if(ST25.idbOk){try{IDB25.put({ts:Date.now(),json}).catch(()=>{})}catch(e){}}}
-function save(){setStatus('saving');clearTimeout(saveTimer);
- saveTimer=setTimeout(()=>{ST25.q=ST25.q.then(flush25).then(ok=>{if(ok)setStatus('ok');else{setStatus('err');UI.toast('⚠️ تعذّر الحفظ! يرجى تصدير نسخة احتياطية الآن')}}).catch(()=>{setStatus('err')})},100)}
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
 window.addEventListener('pagehide',flushSync25);window.addEventListener('beforeunload',flushSync25);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flushSync25()});
 /* المؤشر: يظهر بهدوء ثم يتلاشى؛ الخطأ يبقى ظاهراً */
@@ -2480,8 +2390,8 @@ Object.assign(Actions,{
  function show(){
   if(hidden()||document.getElementById('pwa-tip')||!web)return;
   let body='';
-  if(iosSafari)body=`<b>ثبّتي الأجندة على جوالكِ:</b><br>اضغطي على زر المشاركة (مربع بسهم للأعلى) ثم اختاري «إضافة إلى الصفحة الرئيسية».`;
-  else if(dp)body=`<b>ثبّتي الأجندة على جوالكِ</b> لتفتح بملء الشاشة وتعمل بدون إنترنت.<br><button class="btn sm pwa-go" id="pwa-go">تثبيت الأجندة على جوالكِ</button>`;
+  if(iosSafari)body=`<b>ثبّتي المفكرة على جوالكِ:</b><br>اضغطي على زر المشاركة (مربع بسهم للأعلى) ثم اختاري «إضافة إلى الصفحة الرئيسية».`;
+  else if(dp)body=`<b>ثبّتي المفكرة على جوالكِ</b> لتفتح بملء الشاشة وتعمل بدون إنترنت.<br><button class="btn sm pwa-go" id="pwa-go">تثبيت المفكرة على جوالكِ</button>`;
   else return;
   const d=document.createElement('div');d.id='pwa-tip';d.setAttribute('role','dialog');d.innerHTML=`<div>${body}</div><button class="pwa-x" aria-label="إغلاق" id="pwa-x">×</button>`;
   document.body.appendChild(d);
@@ -2514,18 +2424,465 @@ function save(){clearTimeout(saveTimer);
   return h.replace('<h2>انطباعي السريع عن قراءة اليوم</h2>','<h2>خلاصة شعوري اليوم (اختياري)</h2>')
           .replace('placeholder="اكتبي في سطر أو سطرين: ما أكثر جملة لامستكِ اليوم؟"','placeholder="اكتبي في سطر أو سطرين: ما أكثر شيء لفت انتباهكِ في قراءة اليوم؟"')}})();
 /* ===================== END OF PART 29 ===================== */
-/* ===================== PART 30 — قسم «تجهيزات العروسة» (صفحة «قريباً»؛ إضافة فقط) ===================== */
-IC.ring='M12 21a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM9 4.5l1.5-1.8h3L15 4.5l-3 3.2z';
-if(!NAV.some(n=>n[0]==='bride'))NAV.push(['bride','تجهيزات العروسة','ring']);
-if(!SECT.some(s=>s[0]==='bride'))SECT.splice(Math.max(0,SECT.findIndex(s=>s[0]==='settings')),0,['bride','تجهيزات العروسة','#D8A8A8']);
-if(SEQ.indexOf('bride')<0)SEQ.splice(SEQ.indexOf('settings')<0?SEQ.length:SEQ.indexOf('settings'),0,'bride');
+/* ===================== PART 31 — إعادة صياغة نصوص تعليمات وتحليل لوشر (نصوص فقط، دون أي تغيير في البنية أو الحسابات) ===================== */
+const LN31={
+ lean:['الاحتفاظ بمسافة هادئة وإبقاء الأمور خفيفة','الهدوء والقرب ممن تطمئنين إليهم','الثبات والتمسك بقيمكِ وأن يُقدَّر جهدكِ','الحركة والإنجاز والحماس لما تفعلينه','التطلع للمستقبل والأمل بما هو قادم','الحساسية والخيال وأن يفهمكِ من تحبين بقربٍ وانسجام','راحة الجسد والدفء والاسترخاء','التوقف عن شيء ما أو ترك ما لا يريحكِ'],
+ bal:['الرغبة في الابتعاد عن الضغوط','حاجتكِ إلى القرب والطمأنينة','التمسك بمواقفكِ وإثبات ذاتكِ','الحماس والاندفاع للإنجاز','التطلع للمستقبل والتغيير','الحساسية والخيال','حاجة جسمكِ إلى الراحة','فكرة التوقف أو ترك ما يُتعبكِ'],
+ away:['قد لا يريحكِ الانسحاب والعزلة هذه الفترة، وربما تفضلين المشاركة والتفاعل.','قد تشعرين بضغط في جانب القرب والانتماء، أو لا ترغبين في الانشغال بالعلاقات كثيراً الآن.','قد تشعرين بضغط من الإصرار على إثبات الذات أو التمسك بالمواقف، وترغبين في مرونة أكبر.','قد تشعرين برغبة في الابتعاد عن السرعة والاندفاع، وبحاجة إلى إيقاع أهدأ.','قد لا يشغلكِ التفكير في المستقبل أو التغيير الآن، وتفضلين الاستقرار على ما هو عليه.','قد تشعرين برغبة في الابتعاد عن الحساسية الزائدة والخيال، وفي أن تكوني أكثر واقعية.','قد لا تكون راحة الجسد في أولوياتكِ الآن، وربما تحتاجين أن تنتبهي لجسمكِ قليلاً.','قد لا تفكرين في التوقف أو الترك الآن، وهذا شائع وطبيعي.']};
+const LD31={
+ p5:['تجدين راحتكِ الآن في القرب من الناس الذين تطمئنين إليهم وفي الأجواء الهادئة.','تتعاملين بهدوء مع جانب القرب والانتماء.','قد يثقلكِ الآن جانب القرب والانتماء، فتأملي: هل تحتاجين قرباً أكثر أم مساحة لنفسكِ؟'],
+ p6:['تجدين راحتكِ الآن حين تشعرين بالثبات والتقدير لنفسكِ وتسيرين على ما تؤمنين به.','تتعاملين بتوازن مع جانب التقدير الذاتي والتمسك بالمواقف.','قد يثقلكِ الآن أن تطلبي من نفسكِ الكثير أو أن تثبتي ذاتكِ باستمرار، فاسمحي لنفسكِ بمرونة ولطف.'],
+ p7:['تجدين راحتكِ الآن في الحركة والنشاط والتعامل مع التحديات بحماس.','تتعاملين بتوازن مع النشاط والتحديات.','قد يثقلكِ الآن الاندفاع أو مواجهة التحديات، وربما تحتاجين راحة قبل أي مواجهة جديدة.'],
+ p8:['تجدين راحتكِ الآن في التطلع إلى المستقبل وفي الأمل بما هو آتٍ.','تتعاملين بهدوء مع التطلع للمستقبل.','قد يثقلكِ الآن التفكير في المستقبل، فقسّميه إلى خطوات صغيرة قريبة إن أحسستِ بذلك.']};
+/* أشكال ٥ و٦: صياغة مباشرة بلا إشارة إلى الترتيب */
+LF24[5].m='قد تميلين هذه الفترة إلى الحساسية والتأثر والخيال، وتنفتحين على تغيير داخلي.';
+LF24[6].m='قد تحتاجين هذه الفترة إلى الراحة والاسترخاء وتخفيف الشد عن جسمكِ.';
+function lsGroups31(R){const sh=R.sheet,e1=sh.e1,e2=sh.e2,A=ar;
+ const want=lsOrdUniq([...e2.plus.slice(0,2),...e1.plus.slice(0,2)]);
+ const lasts=lsOrdUniq([...e2.minus,...e1.minus]).filter(c=>!want.includes(c));
+ const mids=lsOrdUniq([...e2.mid,...e1.mid]).filter(c=>!want.includes(c)&&!lasts.includes(c));
+ return {want,lasts,mids}}
+function lsState31(R){const {want,lasts,mids}=lsGroups31(R),out=[];
+ out.push(`تميلين هذه الفترة إلى ${want.slice(0,3).map(c=>LN31.lean[c]).join('، وإلى ')}.`);
+ if(mids.length)out.push(`وتتعاملين بتوازن وهدوء مع ${mids.slice(0,3).map(c=>LN31.bal[c]).join('، و')}.`);
+ return {paras:out,away:lasts.slice(0,3).map(c=>LN31.away[c])}}
+function lsDims31(R){const dr=R.dimRank,lv=id=>dr[id]<=2?0:dr[id]===3?1:2,o=[[],[],[]];
+ LDIM.forEach(([id])=>o[lv(id)].push(LD31[id][lv(id)]));
+ return {comfort:o[0],calm:o[1],weigh:o[2]}}
+function lsCmp31(R){const sh=R.sheet,e1=sh.e1,e2=sh.e2,g=(e,c)=>e.plus.includes(c)?0:e.minus.includes(c)?2:1;
+ let moved=0;for(let c=0;c<8;c++)if(g(e1,c)!==g(e2,c))moved++;
+ const same=e1.plus.filter(c=>e2.plus.includes(c)),o=[];
+ o.push(moved===0?'جاءت اختياراتكِ ثابتة في الجولتين، وهذا يوحي بأن مشاعركِ واحتياجاتكِ واضحة لكِ في هذه اللحظة.'
+  :moved<=2?'تغيّر القليل بين الجولتين، وهذا طبيعي. يبدو أن مشاعركِ في هذه اللحظة مستقرة في معظمها، مع مساحة صغيرة من التردد.'
+  :moved<=4?'تغيّرت بعض اختياراتكِ بين الجولتين، وهذا تردد وتقلّب عاطفي طبيعي، وقد يعني أن احتياجاتكِ تتبدّل من لحظة لأخرى هذه الأيام.'
+  :'تغيّرت اختياراتكِ كثيراً بين الجولتين، وقد يعكس هذا تقلباً عاطفياً طبيعياً في هذه الفترة ورغبات متعددة داخلكِ. امنحي نفسكِ وقتاً لتسمعي ما تحتاجينه فعلاً.');
+ if(same.length)o.push(`وما ثبتِّ عليه في الجولتين: تميلين فيه إلى ${same.slice(0,3).map(c=>LN31.lean[c]).join('، وإلى ')}.`);
+ return o}
+/* sections المخزّنة تتبع الصياغة الجديدة */
+(()=>{const base=lsCompute;lsCompute=function(){const R=base.apply(this,arguments);try{
+ const s=lsState31(R),d=lsDims31(R);
+ R.sections=[['قراءة في حالتكِ الحالية',[...s.paras,...s.away]],['ما يمنحكِ الراحة الآن وما قد يثقل كاهلكِ',[...d.comfort,...d.calm,...d.weigh]],['مقارنة الجولتين',lsCmp31(R)]]}catch(e){console.error('part31',e)}return R}})();
+/* صفحة النتيجة: إعادة بناء كتلة القراءة بالصياغة الجديدة، مع إبقاء صندوق الخلاصة والتنبيه الختامي كما هما حرفياً */
+(()=>{const base=lsReportHTML;
+ lsReportHTML=function(d,R,ro){const h=base.apply(this,arguments);try{
+  const a=h.indexOf('<div class="lr24">'),t=h.indexOf('<div class="card"><h2>خلاصة شعوري اليوم');if(a<0||t<0)return h;
+  const P8=testPalettes.eightColor,sh=R.sheet,A=ar,{want,lasts}=lsGroups31(R);
+  const chip=c=>`<span class="lrchip"><i style="background:${P8[c]}"></i>${LCN[c]}</span>`;
+  const rnd=(arr,t)=>arr.length?`<p style="margin:4px 0"><b>${t}</b></p><div class="lrsw">${arr.map(chip).join('')}</div>`:'';
+  const colorCards=want.map(c=>`<div class="lrc" style="--lc:${P8[c]}"><h3 style="margin:0 0 4px">${LCN[c]} — ${LM23[c]}</h3><p><b>ماذا قد يعكس اختياركِ؟</b><br>${LT24[c].r}</p><p><b>ما الذي قد تحتاجين إليه الآن؟</b><br>${LT24[c].n}</p></div>`).join('');
+  const safe=want.includes(7)?`<div class="lrwarn">${LT24[7].s}</div>`:'';
+  const st=lsState31(R);
+  const fshow=sh.forms.plus.slice(0,2),fl=sh.forms.minus.slice(0,2);
+  const formBlock=fshow.map(n=>{const T=LF24[n];return T?`<div class="lrc" style="--lc:#B82E8A"><h3 style="margin:0 0 4px">الشكل ${A(n)} — ${LFORM[n]}</h3><p><b>ماذا قد يعكس ذلك؟</b><br>${T.m}</p><p><b>مثال من يومكِ</b><br>${T.e}</p><p><b>كيف تستفيدين منه؟</b><br>${T.u}</p><ul>${T.q.map(q=>`<li>${q}</li>`).join('')}</ul></div>`:`<p>تميلين هذه الفترة إلى ${LN31.lean[n]}.</p>`}).join('');
+  const formAway=fl.filter(n=>!LF24[n]).map(n=>`<p>${LN31.away[n]}</p>`).join('');
+  const examples=want.map(c=>`<li><b>${LCN[c]}:</b> ${LT24[c].e}</li>`).join('');
+  const tips=want.map(c=>`<p style="margin:10px 0 2px"><b>${LCN[c]}</b></p><div class="lrtip">💡 ${LT24[c].t[0]}</div><ul>${LT24[c].t.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul>`).join('');
+  const qs=want.map(c=>`<p style="margin:10px 0 2px"><b>${LCN[c]}</b></p><ul>${LT24[c].q.map(q=>`<li>${q}</li>`).join('')}</ul>`).join('');
+  const dm=lsDims31(R),li=x=>x.map(s=>`<li>${s}</li>`).join('');
+  const dimBlock=`<h3 style="margin-top:12px">ما يمنحكِ الراحة الآن</h3><ul>${li(dm.comfort)}</ul>${dm.calm.length?`<ul>${li(dm.calm)}</ul>`:''}${dm.weigh.length?`<h3 style="margin-top:12px">وما قد يثقل كاهلكِ</h3><ul>${li(dm.weigh)}</ul>`:''}`;
+  const cmpBlock=lsCmp31(R).map(x=>`<p>${x}</p>`).join('');
+  const pinkL=(d.pink!==null&&d.pink!==undefined)?`<p>اللون الذي اخترتِه بجانب الزهري هو <b>${LCN[d.pink]}</b> (${LM23[d.pink]}).</p>`:'';
+  const reading=`<div class="lr24"><div class="card"><h2>قراءتكِ اللونية لهذا اليوم</h2>
+   <p>هذه قراءة هادئة مستوحاة من تفسيرات اختبار لوشر، تساعدكِ على التأمل في يومكِ. ليست تشخيصاً ولا حكماً على شخصيتكِ. اختيار الألوان يتغير من يوم لآخر، فخذي ما يشبهكِ واتركي ما لا يعبّر عنكِ.</p>
+   <h3>ألوانكِ اليوم</h3>${rnd(sh.e1.plus,'الجولة الأولى')}${rnd(sh.e2.plus,'الجولة الثانية')}</div>
+  <div class="card"><h2>ألوانكِ</h2>${colorCards}${safe}</div>
+  <div class="card"><h2>قراءة في حالتكِ الحالية</h2>${st.paras.map(x=>`<p>${x}</p>`).join('')}${st.away.length?`<p>وفي المقابل:</p><ul>${li(st.away)}</ul>`:''}</div>
+  <div class="card"><h2>أشكالكِ</h2>${formBlock}${formAway}</div>
+  <div class="card"><h2>كيف قد يظهر ذلك في يومكِ؟</h2><ul>${examples}</ul></div>
+  <div class="card"><h2>اقتراحات اليوم</h2>${tips}</div>
+  <div class="card"><h2>أسئلة للتأمل</h2>${qs}</div>
+  <div class="card"><h2>تفاصيل إضافية</h2>${pinkL}<h3 style="margin-top:12px">الجوانب الأربعة</h3>${dimBlock}<h3 style="margin-top:12px">مقارنة الجولتين</h3>${cmpBlock}</div>
+  `;
+  return h.slice(0,a)+reading+h.slice(t)}catch(err){console.error('part31',err);return h}}})();
+/* إرشاد في أول الاختبار: يظهر على بطاقة البدء وفي صفحات الاختيار فقط (لا في النتيجة ولا في السجل) */
+(()=>{const s=document.createElement('style');s.textContent=`.lsguide{background:rgba(184,46,138,.08);border-inline-start:4px solid #B82E8A;border-radius:12px;padding:10px 14px;margin:10px 0;line-height:1.9;font-weight:600}`;document.head.appendChild(s)})();
+(()=>{const base=Pages.lusher;Pages.lusher=function(el){base.apply(this,arguments);try{
+ const D=LD(),d=D.draft;if(LV.tab!=='test'||(d&&d.reportAt))return;
+ const w=el.querySelector('.lwrap'),tb=w&&w.querySelector('.tabs');if(!tb||w.querySelector('.lsguide'))return;
+ tb.insertAdjacentHTML('afterend','<p class="lsguide">اختاري أول لون يجذبكِ لحظياً الآن وليس لونكِ المفضل في العادة. في كل جولة، اختاري بهدوء وسرعة عفوية دون تفكير طويل أو تسرّع يشتّتكِ.</p>')}catch(e){console.error('part31',e)}}})();
+/* ===================== END OF PART 31 ===================== */
+/* ===================== PART 32 — التحديث الشامل (إضافة فقط؛ لا مساس بمنطق لوشر ولا مسار الحياة ولا العدّادات) ===================== */
+/* ---- (1) التنقل: إزالة زر اليد، إعادة التسمية، ترقية الأقسام، وتسلسل صفحات يطابق الألسنة ---- */
 (()=>{const s=document.createElement('style');s.textContent=`
-.bride-soon{max-width:520px;margin:8vh auto 0;text-align:center;padding:34px 24px}
-.bride-soon .bs-ic{width:56px;height:56px;margin:0 auto 10px;color:var(--rose)}.bride-soon .bs-ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.bride-soon h1{margin:6px 0 10px}.bride-soon .bs-badge{display:inline-block;background:var(--rose-bg);color:var(--rose);font-weight:700;border-radius:999px;padding:4px 18px;font-size:16px;margin-bottom:14px}
-.bride-soon p{color:var(--tx2);line-height:2}`;document.head.appendChild(s)})();
-reg('bride',el=>{el.innerHTML=`<div class="card bride-soon"><div class="bs-ic">${icon('ring')}</div><h1>تجهيزات العروسة</h1><div class="bs-badge">قريباً ✨</div><p>مساحة متكاملة لتنظيم كل تفاصيل وتجهيزات يومكِ المميز بكل حب وهدوء... نعمل على تجهيزها لكِ قريباً</p></div>`});
-/* ===================== END OF PART 30 ===================== */
+.fb .fbn{display:block;font-size:11px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:-2px}
+.fb{line-height:1.25}
+.idcard{margin:6px 0 16px}.idcard .id-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.idcard .id-ph{width:112px;height:112px;border-radius:50%;overflow:hidden;background:var(--rose-bg);display:flex;align-items:center;justify-content:center;font-size:42px;flex-shrink:0;border:3px solid var(--card)}
+.idcard .id-ph img{height:100%!important;border-radius:0!important}
+.idcard .id-lbl{display:block;font-size:12px;color:var(--tx2);margin-bottom:2px}
+.idcard .id-sec{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.idcard .id-sec>h3{margin:0 0 8px}
+.proof img{height:100%!important;border-radius:0!important}
+.tr-row{padding:10px 0;border-bottom:1px solid var(--line)}`;document.head.appendChild(s)})();
+const rmHand32=()=>{document.querySelectorAll('#topbar [data-act=wNew][data-ty=daily]').forEach(b=>b.remove())};rmHand32();
+(()=>{const j=NAV.find(n=>n[0]==='journal');if(j)j[1]='مرجع المفكرة';
+ for(let i=NAV.length-1;i>=0;i--)if(NAV[i][0]==='bride')NAV.splice(i,1);
+ const hi=NAV.findIndex(n=>n[0]==='hobbies');
+ [['vent','دفتر الفضفضة','book'],['grat','الحمد والامتنان','heart'],['media','الأفلام والبودكاست','pal']].reverse().forEach(n=>{if(!NAV.some(x=>x[0]===n[0]))NAV.splice(hi+1,0,n)})})();
+SECT.length=0;
+SECT.push(['home','الرئيسية','#D49A9A'],['vision','رؤيتي','#C5A880'],['worship','عباداتي','#8FA893'],['diary','المفكرة واليوميات','#A6A3C2'],['budget','الميزانية','#D6B596'],['people','علاقاتي','#B98FA0'],['hobbies','هواياتي','#97B0B8'],['vent','دفتر الفضفضة','#C9A9B8'],['grat','الحمد والامتنان','#E0B88F'],['media','الأفلام والبودكاست','#9FB4C8'],['journal','مرجع المفكرة','#BDA58F'],['settings','الإعدادات','#A89F95']);
+SEQ=(()=>{const s=['home','challenges','vision','worship'];for(let m=0;m<12;m++){s.push('div'+m,'mo'+m);for(let d=1;d<=daysInMonth(2027,m);d++)s.push(dayId(mDate(m,d)))}
+ s.push('budget','people','hobbies','color','vent','grat','media','journal','lusher','settings');return s})();
+const sec32=id=>/^(div|mo)\d+$|^d\d{8}$|^(diary|planner|months)$/.test(id)?'diary':id==='write'?((typeof ed!=='undefined'&&ed&&typeOf(ed)==='vent')?'vent':'journal'):id==='challenges'?'home':id==='color'?'hobbies':id==='lusher'?'journal':SECT.some(s=>s[0]===id)?id:'home';
+const pageName32=id=>{let m;if(!id)return '';if(m=id.match(/^div(\d+)$/))return 'فاصل '+MONTHS[+m[1]];if(m=id.match(/^mo(\d+)$/))return 'نظرة '+MONTHS[+m[1]];
+ if(/^d\d{8}$/.test(id))return fmtDate(id.slice(1,5)+'-'+id.slice(5,7)+'-'+id.slice(7,9),{day:'numeric',month:'long'});
+ const s=SECT.find(x=>x[0]===id);if(s)return s[1];return ({challenges:'التحديات',color:'الفحص اللوني',lusher:'اختبار لوشر',write:'التدوينة'})[id]||''};
+function drawBook(id,pix){const sc=sec32(id),S=seq();rmHand32();
+ $('#tabs').innerHTML=SECT.map(t=>`<button class="bt ${t[0]===sc?'on':''}" style="--tc:${t[2]}" data-act="nav" data-id="${t[0]}" ${t[0]===sc?'aria-current="page"':''}>${t[1]}</button>`).join('');
+ $('#pgnum').textContent=num(pix+1);
+ const pv=S[pix-1],nx=S[pix+1];
+ $('#flipbar').innerHTML=`<div class="fb-in"><button class="fb" data-act="flipPrev" ${pv?'':'disabled'}>▶ الصفحة السابقة${pv?`<span class="fbn">${esc(pageName32(pv))}</span>`:''}</button><button class="fb mid" data-act="toc" aria-label="فهرس الدفتر">☰</button><button class="fb" data-act="flipNext" ${nx?'':'disabled'}>الصفحة التالية ◀${nx?`<span class="fbn">${esc(pageName32(nx))}</span>`:''}</button></div>`;
+ $('#btn-theme').innerHTML=icon(DB.settings.theme==='dark'?'sun':'moon');
+ if(typeof bookDraw==='function')bookDraw(id,pix)}
+/* الأقسام المرقّاة صفحات مستقلة (بياناتها هي نفسها بيانات الجورنال القديمة) */
+reg('vent',el=>{el.innerHTML='<h1>دفتر الفضفضة</h1><div id="jb"></div>';jVent($('#jb'))});
+reg('grat',el=>{el.innerHTML='<h1>الحمد والامتنان</h1><p class="sub">قسم مستقل عن الجورنال: ثلاث نعم كل يوم وسجل لما مضى.</p><div id="jb"></div>';jGrat($('#jb'))});
+reg('media',el=>{lTab='media';const L=LISTS.media,items=jr().media;
+ el.innerHTML=`<h1>الأفلام والبودكاست</h1><p class="sub">ما أشاهده وأستمع إليه وما أنوي متابعته.</p>`+head(L.t,'lsAdd','+ إضافة')+(items.length?`<div class="grid">${items.map(x=>`<div class="card">${L.card(x)}<div class="row"><button class="btn sm ghost" data-act="lsEdit" data-id="${x.id}">تعديل</button><button class="btn sm ghost" data-act="lsDel" data-id="${x.id}">حذف</button></div></div>`).join('')}</div>`:'<div class="empty">القائمة فارغة، ابدئي بإضافة أول عنصر.</div>')});
+function jLists(b){if(lTab==='media')lTab='books';const L=LISTS[lTab],items=jr()[lTab],ks=Object.entries(LISTS).filter(([k])=>k!=='media');
+ b.innerHTML=`<div class="tabs">${ks.map(([k,v])=>`<button class="tab ${lTab===k?'on':''}" data-act="lTab" data-t="${k}">${v.t}</button>`).join('')}</div>${head(L.t,'lsAdd','+ إضافة')}${items.length?`<div class="grid">${items.map(x=>`<div class="card">${L.card(x)}<div class="row"><button class="btn sm ghost" data-act="lsEdit" data-id="${x.id}">تعديل</button><button class="btn sm ghost" data-act="lsDel" data-id="${x.id}">حذف</button></div></div>`).join('')}</div>`:'<div class="empty">القائمة فارغة، ابدئي بإضافة أول عنصر.</div>'}`}
+(()=>{const baseJ=Pages.journal;Pages.journal=function(el){
+ if(jTab==='vent'||jTab==='grat'){const t=jTab;jTab='write';el.innerHTML='';go(t);return}
+ baseJ.apply(this,arguments);
+ el.querySelectorAll('.tabs [data-t=vent],.tabs [data-t=grat]').forEach(b=>b.remove());
+ const h=el.querySelector('h1');if(h)h.textContent='مرجع المفكرة وتطوير الذات'}})();
+
+/* ---- (2) الرئيسية: صفحة الهوية (الاسم، الصورة، رؤيتي، تحليل رقم مسار الحياة) ---- */
+(()=>{const baseHome=Pages.home;Pages.home=function(el){baseHome.apply(this,arguments);
+ const V=vision(),g=V.goals||[],nm=V.name||DB.settings.name||'';
+ const html=`<section class="card rose idcard" id="id-card" aria-label="هويتي"><div class="id-top">
+  <div class="id-ph">${V.photo?IMG.tag(V.photo):'🌸'}</div>
+  <div style="flex:1;min-width:200px"><span class="id-lbl">الاسم</span><h1 style="margin:0">${nm?esc(nm):'<span class="sub">لم يُكتب الاسم بعد</span>'}</h1>
+   <div class="row" style="margin-top:10px"><button class="btn sm" data-act="vEdit">تعديل الاسم والصورة والرؤية</button></div></div></div>
+  <div class="id-sec" id="id-vis"><h3>🌟 رؤيتي</h3>
+   <p style="margin:0 0 6px"><b>كلمة العام:</b> ${V.word?`<span class="pill">${esc(V.word)}</span>`:'<span class="sub">لم تُحدد بعد</span>'}</p>
+   <p style="margin:0 0 6px;white-space:pre-wrap">${V.persona?esc(V.persona):'<span class="sub">اكتبي وصفاً قصيراً للشخصية التي تريدين أن تكوني عليها.</span>'}</p>
+   ${g.length?`<ul style="margin:6px 0 0;padding-inline-start:20px">${g.map(x=>`<li>${esc(x.title)} <small class="sub">${num(x.progress||0)}%</small></li>`).join('')}</ul>`:''}
+   <div class="row" style="margin-top:8px"><button class="btn sm ghost" data-act="nav" data-id="vision">فتح صفحة رؤيتي وعجلة الحياة</button></div></div>
+  <div class="id-sec" id="id-lp"><h3>🔢 تحليل رقم مسار الحياة</h3></div></section>`;
+ el.insertAdjacentHTML('afterbegin',html);
+ const lp=el.querySelector('#lp-card'),slot=el.querySelector('#id-lp');if(lp&&slot){lp.style.margin='0';lp.style.boxShadow='none';slot.appendChild(lp)}}})();
+
+/* ---- (3) العبادات: جدول الصلاة + هيكلة جدول رمضان ---- */
+const PRAY32=[['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']];
+function prayerCard32(){const D=ibd(),t=today(),days=Array.from({length:7},(_,i)=>addDays(t,-i));let n=0;
+ days.forEach(d=>PRAY32.forEach(p=>{if((D.days[d]||{})[p[0]])n++}));
+ return `<div class="card rose" style="grid-column:1/-1" id="pr-card"><div class="row between"><h2>جدول الصلاة</h2><b>${num(n)}/${num(35)} · آخر ٧ أيام</b></div>${bar(pct(n,35))}
+ <p class="sub">اضغطي على الدائرة لتأشير الصلاة؛ يتزامن مع قائمة «العبادات اليوم» في الرئيسية.</p>
+ <div style="overflow:auto"><table style="width:100%;border-collapse:collapse;min-width:420px"><tr class="sub"><th style="text-align:start;padding:4px">اليوم</th>${PRAY32.map(p=>`<th style="font-size:13px;padding:4px">${p[1]}</th>`).join('')}</tr>
+ ${days.map(d=>{const r=D.days[d]||{};return `<tr style="border-top:1px solid var(--line)"><td style="white-space:nowrap;padding:6px 4px">${d===t?'<b>اليوم</b>':fmtDate(d,{weekday:'long'})}<br><small class="sub">${fmtDate(d,{day:'numeric',month:'short'})}</small></td>${PRAY32.map(p=>`<td style="text-align:center"><button class="chk ${r[p[0]]?'on':''}" data-act="prTick32" data-d="${d}" data-id="${p[0]}" aria-label="${p[1]} ${d}">${r[p[0]]?icon('check'):''}</button></td>`).join('')}</tr>`}).join('')}</table></div></div>`}
+const syncRam32=()=>{RAM_COLS.length=6;const c=(wo().ram.cols=wo().ram.cols||[]);c.forEach(x=>RAM_COLS.push(x))};
+Object.assign(Actions,{
+ prTick32:a=>{const D=ibd(),d=a.dataset.d,day=D.days[d]=D.days[d]||{};day[a.dataset.id]=!day[a.dataset.id];save();render()},
+ ramColAdd:()=>UI.form('إضافة عبادة إلى جدول رمضان',[{k:'name',label:'اسم العبادة (مثل: قراءة تفسير، قيام ليلة، صدقة يومية)',req:1}],{},v=>{const n=String(v.name||'').trim();if(!n)throw new Error('اكتبي اسم العبادة');wo().ram.cols=wo().ram.cols||[];wo().ram.cols.push(n);save();render()}),
+ ramColDel:async a=>{const i=+a.dataset.i,R=wo().ram;if(!await UI.confirm('حذف هذه العبادة من الجدول مع علاماتها؟'))return;
+  const j=6+i;Object.keys(R.grid).forEach(d=>{const g=R.grid[d];for(let k=j;k<6+R.cols.length;k++){if(g['c'+(k+1)]!==undefined)g['c'+k]=g['c'+(k+1)];else delete g['c'+k]}delete g['c'+(6+R.cols.length-1)]});
+  R.cols.splice(i,1);save();render()}});
+(()=>{const baseW=Pages.worship;Pages.worship=function(el){syncRam32();baseW.apply(this,arguments);
+ const T=el.querySelectorAll('.tabs')[0];if(T){const r=T.querySelector('[data-t=ram]');if(r)r.textContent='جدول رمضان';const d=T.querySelector('[data-t=daily]');if(d)d.textContent='عباداتي اليومية'}
+ if(woTab==='daily'){const g=el.querySelector('#wbody .grid');if(g)g.insertAdjacentHTML('afterbegin',prayerCard32());
+  el.querySelectorAll('#wbody h2').forEach(h=>{if(h.textContent==='ورد الأذكار اليوم')h.textContent='الأذكار: الصباح والمساء والنوم';if(h.textContent==='الصيام المستحب')h.textContent='جدول الصيام المستحب'})}
+ else{const rb=el.querySelector('#rb');if(!rb)return;
+  const L={intent:'أهداف ودعوات رمضان',grid:'جدول الـ٣٠ يوماً',tad:'دروس رمضان اليومية',char:'الصدقة والقرآن'};
+  rb.previousElementSibling&&rb.previousElementSibling.querySelectorAll('[data-t]').forEach(b=>{if(L[b.dataset.t])b.textContent=L[b.dataset.t]});
+  rb.querySelectorAll('h2').forEach(h=>{const t=h.textContent;if(t==='نواياي وأهدافي الرمضانية')h.textContent='أهداف رمضان';else if(t==='دعواتي ومن أحب')h.textContent='قائمة دعوات رمضان';else if(t==='متابعة العبادات اليومية')h.textContent='جدول الـ٣٠ يوماً وتتبع العبادات'});
+  if(ramTab==='grid'){const cols=wo().ram.cols||[],card=rb.querySelector('.card');
+   if(card)card.insertAdjacentHTML('afterbegin',`<div class="row" style="margin-bottom:10px"><button class="btn sm" data-act="ramColAdd">+ إضافة عبادة إلى الجدول</button>${cols.map((c,i)=>`<button class="btn sm ghost" data-act="ramColDel" data-i="${i}" aria-label="حذف ${esc(c)}">✕ ${esc(c)}</button>`).join('')}</div>`)}
+  if(ramTab==='tad'){rb.insertAdjacentHTML('afterbegin','<h2>دروس رمضان اليومية</h2><p class="sub">لكل يوم: آية استوقفتني، خاطرة، ماذا تعلمت، ودعاء اليوم.</p>')}}}})();
+
+/* ---- (4) صفحة اليوم: حذف الأزرار والبطاقات المطلوبة وإبقاء بطاقة الفحص اللوني الأسبوعي ---- */
+function route12(el,id){let m;
+ if(m=id.match(/^mo(\d+)$/)){const k=+m[1];if(k>=0&&k<12)return moPage(el,k)}
+ routePage(el,id);
+ if(m=id.match(/^div(\d+)$/)){const k=+m[1],q=s=>el.querySelector(s);
+  const st=q('[data-act=nav][data-id^="d2027"]');if(st){st.dataset.id='mo'+k;st.textContent='نظرة الشهر وأولوياته ←'}
+  const pl=q('[data-act=mdPlanner]');if(pl){pl.dataset.act='nav';pl.dataset.id=dayId(mDate(k,1));pl.textContent=`ابدئي الأيام من ١ ${MONTHS[k]}`}
+  const ix=q('[data-act=nav][data-id=diary]');if(ix)ix.dataset.id='months'}
+ else if(m=id.match(/^d2027(\d\d)\d\d$/)){
+  const w=el.querySelector('[data-act=dayWrite]');if(w&&w.parentElement&&w.parentElement.classList.contains('row'))w.parentElement.remove();
+  const cv=el.querySelector('#cv');if(cv&&cv.nextElementSibling&&cv.nextElementSibling.classList.contains('grid'))cv.nextElementSibling.remove();
+  if(typeof lchCard==='function'){const ds=id.slice(1,5)+'-'+id.slice(5,7)+'-'+id.slice(7,9),lh=lchCard(ds);if(lh)el.insertAdjacentHTML('afterbegin',lh)}
+  const e=el.querySelector('[data-act=stkOpen]');if(e){e.textContent='✨ إيموجي';e.insertAdjacentHTML('afterend','<button class="btn sm ghost" data-act="svgOpen">🎨 ستيكرات فنية</button><button class="btn sm ghost" data-act="itArrange">🧩 ترتيب العناصر</button>')}}}
+
+/* ---- (5) الديون: تسمية جديدة + صورة سند/إثبات سداد ---- */
+debtF.find(f=>f.k==='due').label='تاريخ أول سداد للدين';
+if(!debtF.some(f=>f.k==='proof'))debtF.push({k:'proof',label:'صورة سند الدين أو إثبات السداد (اختياري)',type:'image'});
+(()=>{const baseB=Pages.budget;Pages.budget=function(el){baseB.apply(this,arguments);const L=bu().debts;
+ el.querySelectorAll('[data-act=debtEdit]').forEach(b=>{const d=L.find(x=>x.id===b.dataset.id);if(!d)return;const box=b.closest('div[style*="padding:10px 0"]');if(!box)return;
+  const sm=box.querySelector('small.sub');if(!sm)return;sm.innerHTML=sm.innerHTML.replace('الاستحقاق','أول سداد');
+  if(d.proof)sm.insertAdjacentHTML('afterend',`<div style="margin:6px 0"><button class="proof" data-act="proofOpen" data-id="${d.id}" aria-label="عرض صورة السند" style="padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:72px;height:72px;background:none;cursor:pointer">${IMG.tag(d.proof)}</button></div>`)})}})();
+Actions.proofOpen=a=>{const d=bu().debts.find(x=>x.id===a.dataset.id);if(!d||!d.proof)return;UI.open(`<h2>${esc(d.name)}</h2>${IMG.tag(d.proof)}<div class="row" style="margin-top:12px"><button class="btn ghost" data-act="uiClose">إغلاق</button></div>`);IMG.hydrate($('#dlg'))};
+(()=>{const old=Actions.debtDel;Actions.debtDel=async a=>{const d=bu().debts.find(x=>x.id===a.dataset.id),p=d&&d.proof,n=bu().debts.length;await old(a);if(p&&bu().debts.length<n)IMG.del(p)}})();
+
+/* ---- (6) علاقاتي: مبادرة خيرية + قسم الصفات والسلوكيات (يحل محل القسم الأخير) ---- */
+const ptx=()=>{const P=pp();P.traits=P.traits||[];P.charity=P.charity||[];return P};
+const CHR_KINDS=[['money','مال'],['time','وقت وجهد'],['food','طعام'],['visit','زيارة وكلمة طيبة'],['other','أخرى']],chrKind=k=>(CHR_KINDS.find(x=>x[0]===k)||CHR_KINDS[4])[1];
+const TR_KINDS=[['dev','أود تطويرها'],['ppl','يجتمع الناس عليها']],TR_ST=[['new','لم أبدأ'],['doing','أعمل عليها'],['better','تحسّنت']];
+function rCharity32(b){const P=ptx(),L=P.charity.slice().sort((x,y)=>(x.done-y.done)||(x.date||'9').localeCompare(y.date||'9')),dn=L.filter(x=>x.done).length;
+ b.innerHTML=`<div class="row between"><h2>🤲 مبادرة خيرية</h2><button class="btn sm" data-act="chrIni">+ مبادرة</button></div><p class="sub">عمل خير أخطط له مع أحبّتي أو من أجلهم. أنجزتُ ${num(dn)} من ${num(L.length)}.</p>
+ ${L.length?L.map(x=>`<div class="row between" style="padding:8px 0;border-bottom:1px solid var(--line)"><button class="row ibt" style="gap:8px;background:none;border:0;padding:0;text-align:start;color:var(--tx)" data-act="chrIniTick" data-id="${x.id}"><span class="chk ${x.done?'on':''}" aria-hidden="true">${x.done?icon('check'):''}</span><span style="${x.done?'text-decoration:line-through;opacity:.65':''}"><b>${esc(x.title)}</b> <span class="pill">${chrKind(x.kind)}</span>${x.who?` · ${esc(x.who)}`:''}${x.date?` · <small class="sub">${fmtDate(x.date,{day:'numeric',month:'short'})}</small>`:''}${+x.amount?` · ${money(x.amount)}`:''}${x.note?`<br><small class="sub">${esc(x.note)}</small>`:''}</span></button><span class="row"><button class="btn sm ghost" data-act="chrIniEdit" data-id="${x.id}">تعديل</button><button class="btn sm ghost" data-act="chrIniDel" data-id="${x.id}">حذف</button></span></div>`).join(''):'<div class="empty">لا مبادرات بعد، اضغطي «+ مبادرة» لتبدئي بعمل خير مع من تحبين.</div>'}`}
+const chrF=()=>[{k:'title',label:'اسم المبادرة',req:1},{k:'who',label:'مع من أو لمن؟ (اختياري)'},{k:'kind',label:'نوع المبادرة',type:'select',opts:CHR_KINDS},{k:'date',label:'الموعد (اختياري)',type:'date'},{k:'amount',label:'المبلغ إن وُجد (اختياري)',type:'number'},{k:'note',label:'ملاحظات',type:'textarea'}];
+function rTraits32(b){const P=ptx();
+ b.innerHTML=`<h2>الصفات والسلوكيات التي أود تطويرها أو يجتمع رأي الناس فيها عليّ</h2><p style="font-weight:700;margin:6px 0">الصدق مع نفسك سيساعدك كثيراً في تغيير السلوكيات الخاطئة</p>
+ <div class="row between" style="margin:8px 0"><span class="sub">اكتبي كل صفة أو سلوك وتابعي تقدمك فيه.</span><button class="btn sm" data-act="trAdd">+ صفة أو سلوك</button></div>
+ ${P.traits.length?P.traits.map(x=>`<div class="tr-row"><div class="row between"><span><b>${esc(x.t)}</b> <span class="pill">${(TR_KINDS.find(k=>k[0]===x.kind)||TR_KINDS[0])[1]}</span></span><button class="btn sm ${x.st==='better'?'sage':'ghost'}" data-act="trCycle" data-id="${x.id}">${(TR_ST.find(s=>s[0]===x.st)||TR_ST[0])[1]}</button></div>${x.note?`<p class="sub" style="white-space:pre-wrap;margin:4px 0">${esc(x.note)}</p>`:''}<div class="row"><button class="btn sm ghost" data-act="trEdit" data-id="${x.id}">تعديل</button><button class="btn sm ghost" data-act="trDel" data-id="${x.id}">حذف</button></div></div>`).join(''):'<div class="empty">لم تُضف شيئاً بعد، ابدئي بصفة واحدة بصدق.</div>'}
+ <label for="care32" style="margin-top:12px">مساحة كتابة حرة</label><textarea id="care32" style="min-height:150px" placeholder="اكتبي هنا بحرية ما تلاحظينه في نفسك وما يقوله الناس عنك...">${esc(P.care||'')}</textarea>`;
+ $('#care32').oninput=e=>{P.care=e.target.value;save()}}
+const trF=()=>[{k:'t',label:'الصفة أو السلوك',req:1},{k:'kind',label:'نوعها',type:'select',opts:TR_KINDS},{k:'note',label:'ملاحظات: مواقف، رأي الناس، خطوة صغيرة',type:'textarea'}];
+function rPeople12(b){const P=pp();
+ b.innerHTML=PGROUPS.map(([g,t])=>{const L=P.list.filter(p=>gOf(p)===g);return `<section style="margin-bottom:24px"><div class="row between" style="margin-bottom:10px"><h2>${t} <small class="sub">(${num(L.length)})</small></h2><button class="btn sm" data-act="perAdd" data-g="${g}">+ إضافة شخص</button></div>
+  ${L.length?`<div class="grid">${L.map(pCard).join('')}</div>`:`<div class="empty">لا أحد في قائمة «${t}» بعد، اضغطي «إضافة شخص».</div>`}</section>`}).join('')+
+ `<div class="card sage" id="r-chr" style="margin-top:8px"></div>
+ <details class="card" style="margin-top:12px"><summary>أشخاص أفتقدهم</summary><div id="r-mis" style="margin-top:10px"></div></details>
+ <div class="card" id="r-traits" style="margin-top:12px"></div>`;
+ rMissed($('#r-mis'));rCharity32($('#r-chr'));rTraits32($('#r-traits'))}
+Object.assign(Actions,{
+ chrIni:()=>UI.form('مبادرة خيرية',chrF(),{kind:'other'},v=>{ptx().charity.push({id:uid(),done:false,...v});save();render()}),
+ chrIniEdit:a=>{const x=findIn(ptx().charity,a);UI.form('تعديل المبادرة',chrF(),x,v=>{Object.assign(x,v);save();render()})},
+ chrIniTick:a=>{const x=findIn(ptx().charity,a);x.done=!x.done;save();render()},
+ chrIniDel:async a=>{if(await UI.confirm('حذف هذه المبادرة؟')){delFrom(ptx().charity,a);save();render()}},
+ trAdd:()=>UI.form('صفة أو سلوك',trF(),{kind:'dev'},v=>{ptx().traits.push({id:uid(),st:'new',...v});save();render()}),
+ trEdit:a=>{const x=findIn(ptx().traits,a);UI.form('تعديل',trF(),x,v=>{Object.assign(x,v);save();render()})},
+ trCycle:a=>{const x=findIn(ptx().traits,a),i=TR_ST.findIndex(s=>s[0]===x.st);x.st=TR_ST[(i+1)%TR_ST.length][0];save();render()},
+ trDel:async a=>{if(await UI.confirm('حذف هذا العنصر؟')){delFrom(ptx().traits,a);save();render()}}});
+
+/* ---- (7) الهوايات: عالمي الصغير، وحذف «أريد تجربتها» و«جديد كل شهر» (البيانات القديمة تبقى محفوظة) ---- */
+reg('hobbies',el=>{if(hTab==='wish'||hTab==='mon')hTab='cur';const T=[['cur','هواياتي'],['log','سجل الممارسة'],['proj','مشاريعي'],['gal','المعرض'],['what','لا أعرف ماذا أفعل']];
+ el.innerHTML=`<h1>عالمي الصغير</h1><p class="sub">ليس كل ما أفعله يجب أن يكون إنجازاً. بعض الأشياء أفعلها لأنني أحبها.</p><div class="tabs">${T.map(t=>`<button class="tab ${hTab===t[0]?'on':''}" data-act="hTab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div><div id="hbd"></div>`;
+ ({cur:hCur,log:hLog,proj:hProj,gal:hGal,what:hWhat})[hTab]($('#hbd'))});
+/* ===================== END OF PART 32 ===================== */
+/* ===================== PART 33 — التحديث التنظيمي النهائي (إضافة فقط؛ لا مساس بمنطق لوشر/مسار الحياة/سجل الأسابيع/العدّاد/الفيدباك/البيانات) ===================== */
+(()=>{const s=document.createElement('style');s.textContent=`
+html[data-accent=lavender]{--rose:#9A8FC0;--rose-bg:#EEEAF6}
+html[data-accent=sage]{--rose:#76997F;--rose-bg:#E8F0E9}
+html[data-accent=gold]{--rose:#B8945A;--rose-bg:#F6EEDD}
+html[data-accent=sky]{--rose:#7C9FB8;--rose-bg:#E6EEF4}
+html[data-theme=dark][data-accent=lavender]{--rose:#B9B0DA;--rose-bg:#312D3F}
+html[data-theme=dark][data-accent=sage]{--rose:#9CBFA5;--rose-bg:#27342B}
+html[data-theme=dark][data-accent=gold]{--rose:#D8B77D;--rose-bg:#3A3224}
+html[data-theme=dark][data-accent=sky]{--rose:#9DBFD6;--rose-bg:#26323B}
+#main{zoom:var(--fz,1)}#main:has(#cv){zoom:1}
+.sw{display:inline-flex;width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
+.sw.on{border-color:var(--tx)}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tg:last-child{border-bottom:0}
+.tg button.sw2{width:52px;height:30px;border-radius:999px;border:0;background:var(--line);position:relative;flex-shrink:0;cursor:pointer;transition:.2s}
+.tg button.sw2::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.tg button.sw2.on{background:var(--sage)}.tg button.sw2.on::after{inset-inline-start:25px}`;document.head.appendChild(s)})();
+const FZ32=[['small','صغير',.9],['normal','عادي',1],['large','كبير',1.12],['xl','كبير جداً',1.25]],ACC32=[['rose','وردي','#D49A9A'],['sage','أخضر','#76997F'],['lavender','لافندر','#9A8FC0'],['gold','ذهبي','#B8945A'],['sky','سماوي','#7C9FB8']];
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
+try{applyTheme()}catch(e){}
+
+/* ---- الترتيب النهائي للقوائم والتسلسل ---- */
+(()=>{const ic=id=>(NAV.find(n=>n[0]===id)||[])[2]||'book',nm=[['home','الرئيسية'],['vent','دفتر الفضفضة'],['grat','الحمد والامتنان'],['worship','العبادات'],['planner','التقويم الشهري'],['media','الأفلام والبودكاست'],['budget','المالية'],['people','العلاقات'],['hobbies','الهوايات'],['journal','مرجع المفكرة']];
+ const n2=nm.map(([id,l])=>[id,l,ic(id)]);NAV.length=0;NAV.push(...n2)})();
+SECT.length=0;
+SECT.push(['home','الرئيسية','#D49A9A'],['vent','دفتر الفضفضة','#C9A9B8'],['grat','الحمد والامتنان','#E0B88F'],['worship','العبادات','#8FA893'],['diary','التقويم الشهري','#A6A3C2'],['media','الأفلام والبودكاست','#9FB4C8'],['budget','المالية','#D6B596'],['people','العلاقات','#B98FA0'],['hobbies','الهوايات','#97B0B8'],['journal','مرجع المفكرة','#BDA58F'],['settings','الإعدادات','#A89F95']);
+SEQ=(()=>{const s=['home','vent','grat','worship'];for(let m=0;m<12;m++){s.push('div'+m,'mo'+m);for(let d=1;d<=daysInMonth(2027,m);d++)s.push(dayId(mDate(m,d)))}
+ s.push('media','budget','people','hobbies','journal','settings');return s})();
+
+/* ---- الرئيسية: الهوية فقط (الاسم، الصورة، رؤيتي، تحليل رقم مسار الحياة) ---- */
+Pages.home=function(el){const V=vision(),g=V.goals||[],nm=V.name||DB.settings.name||'';
+ el.innerHTML=`<section class="card rose idcard" id="id-card" aria-label="هويتي"><div class="id-top">
+  <div class="id-ph">${V.photo?IMG.tag(V.photo):'🌸'}</div>
+  <div style="flex:1;min-width:200px"><span class="id-lbl">الاسم</span><h1 style="margin:0">${nm?esc(nm):'<span class="sub">لم يُكتب الاسم بعد</span>'}</h1>
+   <div class="row" style="margin-top:10px"><button class="btn sm" data-act="vEdit">تعديل الاسم والصورة والرؤية</button></div></div></div>
+  <div class="id-sec" id="id-vis"><h3>🌟 رؤيتي</h3>
+   <p style="margin:0 0 6px"><b>كلمة العام:</b> ${V.word?`<span class="pill">${esc(V.word)}</span>`:'<span class="sub">لم تُحدد بعد</span>'}</p>
+   <p style="margin:0 0 6px;white-space:pre-wrap">${V.persona?esc(V.persona):'<span class="sub">اكتبي وصفاً قصيراً للشخصية التي تريدين أن تكوني عليها.</span>'}</p>
+   ${g.length?`<ul style="margin:6px 0 0;padding-inline-start:20px">${g.map(x=>`<li>${esc(x.title)} <small class="sub">${num(x.progress||0)}%</small></li>`).join('')}</ul>`:''}
+   <div class="row" style="margin-top:8px"><button class="btn sm ghost" data-act="nav" data-id="vision">فتح رؤيتي وعجلة الحياة</button></div></div>
+  <div class="id-sec" id="id-lp"><h3>🔢 تحليل رقم مسار الحياة</h3>${lpUserCard()}</div></section>`;
+ const lp=el.querySelector('#lp-card');if(lp){lp.style.margin='0';lp.style.boxShadow='none'}};
+
+/* ---- الإعدادات: أربع بطاقات عملية ---- */
+reg('settings',el=>{const s=DB.settings,last=s.lastBackup?fmtDate(s.lastBackup.slice(0,10)):'لم تُحفظ نسخة بعد',tg=(k,t,d)=>`<div class="tg"><div><b>${t}</b><br><small class="sub">${d}</small></div><button class="sw2 ${s[k]?'on':''}" role="switch" aria-checked="${s[k]?'true':'false'}" aria-label="${t}" data-act="setTg33" data-k="${k}"></button></div>`;
+ el.innerHTML=`<h1>الإعدادات</h1><p class="sub">كل بياناتكِ تبقى على جهازكِ فقط، ولا تُرسل إلى أي مكان.</p>
+ <div class="grid">
+ <div class="card"><h2>🎨 المظهر والتخصيص</h2>
+  <label>وضع العرض</label><div class="row"><button class="btn sm ${s.theme!=='dark'?'':'ghost'}" data-act="setTheme33" data-v="light">فاتح</button><button class="btn sm ${s.theme==='dark'?'':'ghost'}" data-act="setTheme33" data-v="dark">ليلي</button></div>
+  <label>لون المفكرة</label><div class="row" style="gap:8px">${ACC32.map(a=>`<button class="sw ${(s.accent||'rose')===a[0]?'on':''}" style="background:${a[2]}" data-act="setAcc33" data-v="${a[0]}" aria-label="${a[1]}" title="${a[1]}"></button>`).join('')}</div>
+  <label>حجم الخط</label><div class="row">${FZ32.map(f=>`<button class="btn sm ${(s.fs||'normal')===f[0]?'':'ghost'}" data-act="setFs33" data-v="${f[0]}">${f[1]}</button>`).join('')}</div>
+  <label>العملة</label><select id="s-cur">${CURRENCIES.map(c=>`<option ${c===s.currency?'selected':''}>${c}</option>`).join('')}</select>
+  <label>بداية رمضان 1448هـ (تقديرية، عدّليها حسب الإعلان الرسمي)</label><input type="date" id="s-ram" value="${s.ramadanStart}">
+  <label>أول أيام عيد الفطر (تقديري)</label><input type="date" id="s-eid" value="${s.eidStart}"></div>
+ <div class="card"><h2>🔔 التنبيهات والتذكير</h2><p class="sub">تذكير لطيف يظهر داخل المفكرة مرة واحدة في اليوم عند فتحها.</p>
+  ${tg('remLch','تذكير الفحص اللوني الأسبوعي','يذكّركِ إن لم تُجري فحص هذا الأسبوع بعد.')}${tg('remAz','تذكير الأذكار اليومية','يذكّركِ إن لم تؤشّري أذكار الصباح والمساء والنوم.')}</div>
+ <div class="card sage"><h2>💾 حفظ بياناتي</h2><p class="sub">كل ما تكتبينه محفوظ على هذا الجهاز تلقائياً. ولأن حذف بيانات المتصفح قد يمحوه، احتفظي بنسخة احتياطية من حين لآخر. آخر نسخة: ${last}.</p>
+  <div class="row"><button class="btn" data-act="export">تحميل نسخة احتياطية على جهازي</button><button class="btn ghost" data-act="import">استرجاع نسخة سابقة</button><button class="btn danger ghost" data-act="newYear33">بدء سنة جديدة / مسح البيانات</button></div>
+  <input type="file" id="imp-file" accept=".json,application/json" hidden></div>
+ <div class="card"><h2>ℹ️ حول المفكرة والتواصل</h2><p class="sub">مفكرة عربية هادئة لحياة أفضل قليلاً كل يوم.</p>
+  <div class="row"><button class="btn ghost" data-act="nav" data-id="credits">المصداقية والمصادر</button><button class="btn" data-act="fbOpen33">💬 إرسال اقتراح أو ملاحظة</button></div></div></div>`;
+ const bind=(id,k)=>$(id).addEventListener('change',e=>{if(k==='currency'&&!e.target.value)return;DB.settings[k]=e.target.value;save()});
+ bind('#s-cur','currency');bind('#s-ram','ramadanStart');bind('#s-eid','eidStart');
+ $('#imp-file').onchange=e=>importBackup(e.target.files[0])});
+Object.assign(Actions,{
+ setTheme33:a=>{DB.settings.theme=a.dataset.v;applyTheme();save();render()},
+ setAcc33:a=>{DB.settings.accent=a.dataset.v;applyTheme();save();render()},
+ setFs33:a=>{DB.settings.fs=a.dataset.v;applyTheme();save();render()},
+ setTg33:a=>{const k=a.dataset.k;DB.settings[k]=!DB.settings[k];save();render()},
+ fbOpen33:()=>{const m=document.getElementById('fb-modal');if(m)m.style.display='flex'},
+ newYear33:async()=>{if(!await UI.confirm('سيُمسح كل ما كتبتِه في المفكرة من هذا الجهاز (يومياتك وكتاباتك وصورك وإعداداتك). احفظي نسخة احتياطية أولاً إن أردتِ الاحتفاظ بها.','متابعة'))return;
+  if(!await UI.confirm('تأكيد أخير: هذا الإجراء لا يمكن التراجع عنه. هل تريدين بدء مفكرة جديدة فارغة؟','نعم، امسحي كل شيء'))return;
+  try{const ids=Object.keys(await IMG.all());for(const id of ids)await IMG.del(id)}catch(e){}
+  const keep={theme:DB.settings.theme,accent:DB.settings.accent,fs:DB.settings.fs,currency:DB.settings.currency};
+  DB={...defaults(),version:VERSION};Object.assign(DB.settings,keep);
+  try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}
+  save();UI.toast('تم مسح البيانات، تبدأ مفكرة جديدة');setTimeout(()=>{location.hash='#/home';location.reload()},900)}});
+
+/* ---- تذكيرات داخلية اختيارية (مرة يومياً لكل نوع) ---- */
+/* (نسخة قديمة مُدمجة في تعريفها النهائي أدناه) */
+document.addEventListener('DOMContentLoaded',()=>setTimeout(remCheck33,3200));
+if(document.readyState!=='loading')setTimeout(remCheck33,3200);
+/* ===================== END OF PART 33 ===================== */
+/* ===================== PART 34 — توحيد الهوية، تطوير الذات، مكتبتي وقوائمي، نوع الخط، إشعارات الجهاز (إضافة فقط) ===================== */
+/* ---- (1) الهوية: «مفكرة» في كل مكان (نص الـ PWA والتقييم وعنوان iOS صُحّحت في مواضعها، وهنا ضمان إضافي للنصوص المولّدة) ---- */
+(()=>{const m=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(m)m.setAttribute('content','مفكرة 2027');
+ const fix=n=>{if(n&&n.nodeType===3&&/أ?ا?جندة|الاجندة/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace(/المفكرة|الاجندة/g,'المفكرة').replace(/مفكرة|اجندة/g,'مفكرة')};
+ const walk=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())fix(n)};
+ new MutationObserver(ms=>ms.forEach(x=>x.addedNodes.forEach(n=>n.nodeType===1?walk(n):fix(n)))).observe(document.body,{childList:true,subtree:true});walk(document.body)})();
+
+/* ---- (2) تطوير الذات + مكتبتي وقوائمي ---- */
+(()=>{const j=SECT.find(s=>s[0]==='journal');if(j)j[1]='تطوير الذات';const mm=SECT.find(s=>s[0]==='media');if(mm)mm[1]='مكتبتي وقوائمي';
+ const nj=NAV.find(n=>n[0]==='journal');if(nj)nj[1]='تطوير الذات';const nm=NAV.find(n=>n[0]==='media');if(nm)nm[1]='مكتبتي وقوائمي'})();
+reg('media',el=>{const ks=Object.keys(LISTS);if(!LISTS[lTab])lTab='media';const L=LISTS[lTab],items=jr()[lTab]||[];
+ el.innerHTML=`<h1>مكتبتي وقوائمي</h1><p class="sub">أفلامي وبودكاستي وكتبي وأمنياتي في مكان واحد مرتب.</p>
+ <div class="tabs">${ks.map(k=>`<button class="tab ${lTab===k?'on':''}" data-act="lTab" data-t="${k}">${LISTS[k].t}</button>`).join('')}</div>`+head(L.t,'lsAdd','+ إضافة')+
+ (items.length?`<div class="grid">${items.map(x=>`<div class="card">${L.card(x)}<div class="row"><button class="btn sm ghost" data-act="lsEdit" data-id="${x.id}">تعديل</button><button class="btn sm ghost" data-act="lsDel" data-id="${x.id}">حذف</button></div></div>`).join('')}</div>`:'<div class="empty">القائمة فارغة، ابدئي بإضافة أول عنصر.</div>')});
+(()=>{const baseJ=Pages.journal;Pages.journal=function(el){
+ if(jTab==='letters'||jTab==='memo'||jTab==='lists')jTab='write';
+ baseJ.apply(this,arguments);
+ el.querySelectorAll('.tabs [data-t=letters],.tabs [data-t=memo],.tabs [data-t=lists]').forEach(b=>b.remove());
+ const w=el.querySelector('.tabs [data-t=write]');if(w)w.textContent='التفريغ الحر';
+ const h=el.querySelector('h1');if(h)h.textContent='تطوير الذات';
+ const sub=el.querySelector('h1+.sub');if(sub)sub.textContent='مساحة للتأمل والكتابة النفسية، بلا أحكام.';
+ const T=el.querySelector('.tabs');if(T&&!T.querySelector('[data-id=lusher]'))T.insertAdjacentHTML('beforeend','<button class="tab" data-act="nav" data-id="lusher">🎨 اختبار لوشر</button>')}})();
+
+/* ---- (3) نوع الخط ---- */
+(()=>{if(!document.getElementById('ff34')){const l=document.createElement('link');l.id='ff34';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Marhey:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;500;700&family=Tajawal:wght@400;500;700&display=swap';document.head.appendChild(l)}
+ const s=document.createElement('style');s.textContent=`html[data-ff] #sheet h1,html[data-ff] #sheet h2,html[data-ff] .w-text,html[data-ff] .mtitle2{font-family:var(--font)!important}`;document.head.appendChild(s)})();
+const FF34=[['naskh','نسخ هادئ','"Noto Naskh Arabic","Segoe UI","Tahoma","Geeza Pro","Arial",sans-serif'],['amiri','أميري كلاسيكي','"Amiri","Noto Naskh Arabic","Traditional Arabic",serif'],['tajawal','تجوال عصري','"Tajawal","Segoe UI","Tahoma","Geeza Pro",sans-serif'],['marhey','مرحي يدوي دافئ','"Marhey","Noto Naskh Arabic","Segoe UI",sans-serif']];
+function applyTheme(){const r=document.documentElement,s=DB.settings;r.dataset.theme=s.theme;if(s.accent&&s.accent!=='rose')r.dataset.accent=s.accent;else delete r.dataset.accent;
+ const f=FZ32.find(x=>x[0]===s.fs);r.style.setProperty('--fz',f?f[2]:1);
+ const ff=FF34.find(x=>x[0]===s.fontFamily)||FF34[0];r.style.setProperty('--font',ff[2]);if(ff[0]==='naskh')delete r.dataset.ff;else r.dataset.ff=ff[0]}
+try{applyTheme()}catch(e){}
+
+/* ---- (4) إشعارات الجهاز ---- */
+const notifOk34=()=>typeof Notification!=='undefined'&&Notification.permission==='granted'&&!!DB.settings.notifOn;
+function notify34(body){if(!notifOk34())return;const o={body,icon:'icon-192.png',lang:'ar',dir:'rtl',tag:'lp2027-'+body.length};
+ try{new Notification('مفكرتي 2027',o)}catch(e){try{navigator.serviceWorker.ready.then(r=>r.showNotification('مفكرتي 2027',o))}catch(x){}}}
+function remCheck33(){const s=DB.settings,t=today(),L=s.remLast=s.remLast||{},msgs=[];
+ if(s.remLch&&L.lch!==t){try{const ws=weekStartOf(t);if(!LD().sessions.some(x=>x.ws===ws)){msgs.push('🎨 تذكير: لم تُجري الفحص اللوني لهذا الأسبوع بعد.');L.lch=t}}catch(e){}}
+ if(s.remAz&&L.az!==t){const az=(wo().azkar||{})[t]||{};if(!(az.morning&&az.evening&&az.sleep)){msgs.push('🌿 تذكير لطيف: أذكار اليوم تنتظركِ.');L.az=t}}
+ if(msgs.length){save();msgs.forEach((m,i)=>setTimeout(()=>{UI.toast(m);notify34(m.replace(/^\S+\s/,''))},i*2600))}}
+Object.assign(Actions,{
+ setFf34:a=>{DB.settings.fontFamily=a.dataset.v;applyTheme();save();render()},
+ setNotif34:async()=>{const s=DB.settings;
+  if(s.notifOn){s.notifOn=false;save();return render()}
+  if(typeof Notification==='undefined'){UI.toast('هذا المتصفح لا يدعم إشعارات الجهاز');return}
+  let p=Notification.permission;if(p==='default'){try{p=await Notification.requestPermission()}catch(e){p='denied'}}
+  if(p==='granted'){s.notifOn=true;save();UI.toast('تم تفعيل إشعارات الجهاز');render()}
+  else{UI.toast('الإذن غير مفعّل؛ فعّليه من إعدادات المتصفح أو الجهاز للموقع');render()}},
+ testNotif34:()=>{if(!notifOk34())return UI.toast('فعّلي إشعارات الجهاز أولاً');notify34('هذا إشعار تجريبي من مفكرتي.');UI.toast('أُرسل إشعار تجريبي')}});
+(()=>{const baseS=Pages.settings;Pages.settings=function(el){baseS.apply(this,arguments);const s=DB.settings;
+ const fsLab=[...el.querySelectorAll('label')].find(l=>l.textContent==='حجم الخط');
+ if(fsLab&&fsLab.nextElementSibling)fsLab.nextElementSibling.insertAdjacentHTML('afterend',`<label>نوع الخط</label><div class="row">${FF34.map(f=>`<button class="btn sm ${(s.fontFamily||'naskh')===f[0]?'':'ghost'}" style="font-family:${f[2].replace(/"/g,"'")}" data-act="setFf34" data-v="${f[0]}">${f[1]}</button>`).join('')}</div>`);
+ const card=[...el.querySelectorAll('.card')].find(c=>{const h=c.querySelector('h2');return h&&h.textContent.includes('التنبيهات')});
+ if(card){const on=notifOk34(),den=typeof Notification!=='undefined'&&Notification.permission==='denied';
+  card.insertAdjacentHTML('beforeend',`<div class="tg"><div><b>تفعيل إشعارات الجهاز</b><br><small class="sub">${typeof Notification==='undefined'?'غير مدعومة في هذا المتصفح.':den?'محظورة؛ فعّليها من إعدادات المتصفح.':'يصلكِ التذكير كإشعار نظام عند فتح المفكرة.'}</small></div><button class="sw2 ${on?'on':''}" role="switch" aria-checked="${on?'true':'false'}" aria-label="تفعيل إشعارات الجهاز" data-act="setNotif34"></button></div>${on?'<div class="row" style="margin-top:8px"><button class="btn sm ghost" data-act="testNotif34">إرسال إشعار تجريبي</button></div>':''}`)}}})();
+/* ===================== END OF PART 34 ===================== */
+/* ===================== PART 35 — تبسيط تبويبات «تطوير الذات» (إضافة فقط؛ البيانات كما هي) ===================== */
+(()=>{const i=SEQ.indexOf('lusher');if(i>=0)SEQ.splice(i,1)})();
+(()=>{const baseJ=Pages.journal;Pages.journal=function(el){
+ if(jTab==='grow')jTab='mirror';
+ if(jTab!=='write'&&jTab!=='mirror'&&jTab!=='review')jTab='write';
+ baseJ.apply(this,arguments);
+ const T=el.querySelector('.tabs');
+ if(T){T.innerHTML=[['write','تدويناتي وتأملاتي'],['mirror','مرآة الذات وأريد تحسينه'],['review','المراجعة الشهرية']].map(t=>`<button class="tab ${jTab===t[0]?'on':''}" data-act="jTab" data-t="${t[0]}">${t[1]}</button>`).join('');T.style.flexWrap='wrap';T.style.overflowX='visible'}
+ if(jTab==='mirror'){const b=el.querySelector('#jb');if(b){b.innerHTML='<h2 style="margin:6px 0 10px">🪞 مرآة الذات</h2><div id="jm"></div><h2 style="margin:28px 0 10px">🌱 أريد تحسينه</h2><div id="jg"></div>';jMirror(b.querySelector('#jm'));jGrow(b.querySelector('#jg'))}}}})();
+/* ===================== END OF PART 35 ===================== */
+/* ===================== PART 36 — الملكية، الأيقونة المدمجة (PWA)، إشعارات داخلية ونظامية أنيقة (إضافة فقط) ===================== */
+/* تصميم وتطوير: Raghad Mujeeb — جميع الحقوق محفوظة © 2026–2027 */
+/* ---- (1) أيقونة متجهة فاخرة → PNG عبر canvas → apple-touch-icon / icon / manifest مدمج (Blob) ---- */
+const ICON_SVG36=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C58E55"/><stop offset="1" stop-color="#8E5C31"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D48E"/><stop offset=".5" stop-color="#D4AE62"/><stop offset="1" stop-color="#B58A3E"/></linearGradient>
+<radialGradient id="sh" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></radialGradient></defs>
+<rect width="512" height="512" fill="#E9D9BE"/>
+<rect x="46" y="38" width="420" height="436" rx="34" fill="url(#lg)"/><rect x="46" y="38" width="420" height="436" rx="34" fill="url(#sh)"/>
+<rect x="46" y="38" width="64" height="436" rx="30" fill="#7A4C26" opacity=".55"/>
+<rect x="104" y="38" width="6" height="436" fill="#D9B97E" opacity=".45"/>
+<rect x="134" y="66" width="308" height="380" rx="20" fill="none" stroke="#E8C67A" stroke-width="3" stroke-dasharray="9 7" opacity=".8"/>
+<rect x="148" y="82" width="280" height="348" rx="14" fill="none" stroke="url(#gd)" stroke-width="5"/>
+<path d="M148 112h28M148 112v28M428 112h-28M428 112v28M148 400h28M148 400v-28M428 400h-28M428 400v-28" stroke="#F3DC9E" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="176" y="196" width="224" height="120" rx="16" fill="#F5E8CE" stroke="url(#gd)" stroke-width="4"/>
+<text x="288" y="278" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="84" font-weight="700" fill="#7A4A22" letter-spacing="2">2027</text>
+<path d="M288 150l9 18 20 3-14 14 3 20-18-9-18 9 3-20-14-14 20-3z" fill="url(#gd)"/>
+<path d="M370 430v70l-17-14-17 14v-70z" fill="#B24B4B"/></svg>`;
+const ICON_URL36='data:image/svg+xml,'+encodeURIComponent(ICON_SVG36);
+let ICON180_36='',ICON512_36='';
+function setLink36(rel,href,extra){let l=document.querySelector(`link[rel="${rel}"][data-own36]`);if(!l){l=document.createElement('link');l.rel=rel;l.dataset.own36='1';document.head.appendChild(l)}if(extra)Object.entries(extra).forEach(([k,v])=>l.setAttribute(k,v));l.href=href}
+(()=>{document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon],link[rel=manifest]').forEach(l=>{if(!l.dataset.own36)l.remove()});
+ setLink36('icon',ICON_URL36,{type:'image/svg+xml'});
+ const m=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(m)m.setAttribute('content','مخطط 2027');
+ const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute('content','#F3EAD8');
+ const mk=n=>{const c=document.createElement('canvas');c.width=c.height=n;return c};
+ const img=new Image();img.onload=()=>{try{const a=mk(180),b=mk(512);a.getContext('2d').drawImage(img,0,0,180,180);b.getContext('2d').drawImage(img,0,0,512,512);
+  ICON180_36=a.toDataURL('image/png');ICON512_36=b.toDataURL('image/png');
+  setLink36('apple-touch-icon',ICON180_36,{sizes:'180x180'});setLink36('icon',ICON512_36,{type:'image/png',sizes:'512x512',id:'png36'});
+  const man={name:'مخطط 2027',short_name:'مخطط 2027',description:'مفكرة عربية هادئة لحياة أفضل قليلاً كل يوم',lang:'ar',dir:'rtl',start_url:location.pathname+location.search,scope:location.pathname.replace(/[^/]*$/,''),display:'standalone',background_color:'#FAF7F2',theme_color:'#F3EAD8',icons:[{src:ICON180_36,sizes:'180x180',type:'image/png'},{src:ICON512_36,sizes:'512x512',type:'image/png',purpose:'any'},{src:ICON512_36,sizes:'512x512',type:'image/png',purpose:'maskable'}]};
+  setLink36('manifest',URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'})))}catch(e){}};
+ img.src=ICON_URL36})();
+
+/* ---- (2) إشعارات داخلية: بطاقة ورقية دافئة بحركة دخول وخروج ---- */
+(()=>{const s=document.createElement('style');s.textContent=`
+#toast{display:flex;align-items:center;gap:10px;max-width:min(88vw,420px);background:#FFFBF2;color:#4A3C30;border:1px solid #E6D6B8;border-radius:18px;padding:10px 16px 10px 14px;box-shadow:0 10px 28px rgba(90,64,36,.22),0 1px 0 #fff inset;
+ transform:translate(-50%,24px) scale(.96);opacity:0;transition:transform .38s cubic-bezier(.2,.9,.3,1.2),opacity .28s ease;font-size:15px;line-height:1.6}
+#toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+#toast .ti{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#F5E6C8;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:inset 0 0 0 1px #E3CB98}
+#toast.ok .ti{background:#DDEBDD;box-shadow:inset 0 0 0 1px #B9D3BB}#toast.rem .ti{background:#F7DCD3;box-shadow:inset 0 0 0 1px #E8B9AA}
+html[data-theme=dark] #toast{background:#3A3128;color:#F0E6D6;border-color:#5A4A38}html[data-theme=dark] #toast .ti{background:#4D4032;box-shadow:none}
+@media(prefers-reduced-motion:reduce){#toast{transition:opacity .2s}}
+.own36{margin-top:12px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#F8EFDD,#F1E2C4);border:1px solid #E3CB98;color:#6B4A25;text-align:center;font-size:14px;letter-spacing:.2px}
+html[data-theme=dark] .own36{background:#3A3124;border-color:#5A4A38;color:#E5CFA2}`;document.head.appendChild(s)})();
+UI.toast=function(m,kind){const t=$('#toast');if(!t)return;const msg=String(m),k=kind||(/تذكير|قسط|يستحق/.test(msg)?'rem':/^(تم|أحسن|✓|حُفظ|أُضيف|أُرسل)/.test(msg)?'ok':''),ic=k==='rem'?'🔔':k==='ok'?'✓':'🌸';
+ t.className=k;t.innerHTML=`<span class="ti" aria-hidden="true">${ic}</span><span class="tm"></span>`;t.querySelector('.tm').textContent=msg.replace(/^[^\p{L}\p{N}]+/u,'');
+ t.setAttribute('role','status');t.setAttribute('aria-live','polite');void t.offsetWidth;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3000)};
+/* إشعار لطيف عند إتمام المهام والعبادات (عند التأشير فقط، لا عند الحفظ التلقائي) */
+(()=>{const W=(k,chk,msg)=>{const o=Actions[k];if(!o)return;Actions[k]=function(a){const r=o.apply(this,arguments);try{if(chk(a))UI.toast(msg,'ok')}catch(e){}return r}};
+ W('tDone',a=>{const x=tasks().find(y=>y.id===a.dataset.id);return x&&x.done},'أحسنتِ! أنجزتِ مهمة جديدة');
+ W('ibTick',a=>!!(ibd().days[today()]||{})[a.dataset.id],'تم تأشير العبادة، تقبّل الله منكِ');
+ W('azTick',a=>!!((wo().azkar||{})[today()]||{})[a.dataset.k],'تم تأشير الذكر، بارك الله فيكِ');
+ W('juz',a=>!!wo().quran[+a.dataset.i],'أحسنتِ! جزء جديد من القرآن');
+ W('prTick32',a=>!!(ibd().days[a.dataset.d]||{})[a.dataset.id],'تم تأشير الصلاة، تقبّل الله');
+ W('debtPay',a=>true,'تم تسجيل سداد القسط')})();
+
+/* ---- (3) إشعارات النظام: أيقونة التطبيق + تذكير التدوين اليومي والأقساط ---- */
+function notify34(body){if(!notifOk34())return;const ic=ICON512_36||'icon-192.png',o={body,icon:ic,badge:ICON180_36||ic,lang:'ar',dir:'rtl',tag:'lp2027-'+body.length};
+ try{new Notification('مفكرتي 2027',o)}catch(e){try{navigator.serviceWorker.ready.then(r=>r.showNotification('مفكرتي 2027',o))}catch(x){}}}
+function remCheck33(){const s=DB.settings,t=today(),L=s.remLast=s.remLast||{},msgs=[];
+ if(s.remLch&&L.lch!==t){try{const ws=weekStartOf(t);if(!LD().sessions.some(x=>x.ws===ws)){msgs.push('🎨 تذكير: لم تُجري الفحص اللوني لهذا الأسبوع بعد.');L.lch=t}}catch(e){}}
+ if(s.remAz&&L.az!==t){const az=(wo().azkar||{})[t]||{};if(!(az.morning&&az.evening&&az.sleep)){msgs.push('🌿 تذكير لطيف: أذكار اليوم تنتظركِ.');L.az=t}}
+ if(s.remDiary&&L.diary!==t){const T=data('dayText',{});if(!T[t]){msgs.push('✍ تذكير لطيف: ما رأيكِ بتدوين يومياتكِ اليوم؟');L.diary=t}}
+ if(s.remDebt&&L.debt!==t){try{const k=t.slice(0,7),near=[];bu().debts.forEach(d=>{if(!d.due||remOf(d)<=0||(d.paidMonths||{})[k]!==undefined||dueOf(d,k)<=0)return;
+   const day=Math.min(+d.due.slice(8),daysInMonth(+t.slice(0,4),+t.slice(5,7)-1)),diff=day-(+t.slice(8));if(diff<=3)near.push(diff<0?`قسط «${d.name}» تأخر ${num(-diff)} أيام`:diff===0?`قسط «${d.name}» يستحق اليوم`:`قسط «${d.name}» يستحق بعد ${num(diff)} أيام`)});
+   if(near.length){msgs.push('🔔 تذكير بالأقساط: '+near.join('، '));L.debt=t}}catch(e){}}
+ if(msgs.length){save();msgs.forEach((m,i)=>setTimeout(()=>{UI.toast(m);notify34(m.replace(/^[^\p{L}\p{N}]+/u,''))},i*3200))}}
+Object.assign(Actions,{testNotif34:()=>{if(!notifOk34())return UI.toast('فعّلي التنبيهات اليومية أولاً');notify34('هذا إشعار تجريبي دافئ من مفكرتي، أنتِ تبلين حسناً 🌸');UI.toast('تم إرسال إشعار تجريبي')}});
+(()=>{const baseS=Pages.settings;Pages.settings=function(el){baseS.apply(this,arguments);const s=DB.settings;
+ el.querySelectorAll('.tg b').forEach(b=>{if(b.textContent==='تفعيل إشعارات الجهاز')b.textContent='التنبيهات اليومية (إشعارات الجهاز)'});
+ const card=[...el.querySelectorAll('.card')].find(c=>{const h=c.querySelector('h2');return h&&h.textContent.includes('التنبيهات')});
+ if(card){const tg=(k,t,d)=>`<div class="tg"><div><b>${t}</b><br><small class="sub">${d}</small></div><button class="sw2 ${s[k]?'on':''}" role="switch" aria-checked="${s[k]?'true':'false'}" aria-label="${t}" data-act="setTg33" data-k="${k}"></button></div>`;
+  const first=card.querySelector('.tg');if(first)first.insertAdjacentHTML('beforebegin',tg('remDiary','تذكير التدوين اليومي','يذكّركِ بكتابة يومياتكِ إن لم تكتبي شيئاً اليوم.')+tg('remDebt','تذكير الأقساط','ينبّهكِ قبل موعد القسط بثلاثة أيام أو عند تأخره.'));
+  if(!card.querySelector('[data-act=testNotif34]')){const on=notifOk34();card.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:8px"><button class="btn sm ghost" data-act="testNotif34" ${on?'':'aria-disabled="true"'}>🔔 تجربة الإشعار</button></div>`)}}
+ const about=[...el.querySelectorAll('.card')].find(c=>{const h=c.querySelector('h2');return h&&h.textContent.includes('حول المفكرة')});
+ if(about&&!about.querySelector('.own36'))about.insertAdjacentHTML('beforeend','<div class="own36">تصميم وتطوير: Raghad Mujeeb © 2027</div>')}})();
+/* ===================== END OF PART 36 ===================== */
+
+
+
+
+
 </script>
 
 <!-- ===== رأيكِ يهمني + عدّاد الزيارات (GoatCounter) ===== -->
@@ -2538,7 +2895,7 @@ reg('bride',el=>{el.innerHTML=`<div class="card bride-soon"><div class="bs-ic">$
 <div id="fb-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:10000;align-items:center;justify-content:center;padding:14px;direction:rtl;">
   <div style="background:#fff;border-radius:18px;padding:20px;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;box-shadow:0 10px 30px rgba(0,0,0,0.25);text-align:right;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;border-bottom:1px solid #f0f0f0;padding-bottom:10px;">
-      <h3 style="margin:0;font-size:17px;color:#333;">شاركيني رأيكِ في الأجندة ✨</h3>
+      <h3 style="margin:0;font-size:17px;color:#333;">شاركيني رأيكِ في المفكرة ✨</h3>
       <button onclick="document.getElementById('fb-modal').style.display='none'" style="background:none;border:none;font-size:20px;cursor:pointer;color:#888;padding:0 6px;">✕</button>
     </div>
     <form action="https://formspree.io/f/xqpbkvgp" method="POST" style="display:flex;flex-direction:column;gap:14px;">
@@ -2547,7 +2904,7 @@ reg('bride',el=>{el.innerHTML=`<div class="card bride-soon"><div class="bs-ic">$
         <input type="text" name="الاسم" placeholder="اكتبي اسمكِ هنا..." style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:14px;">
       </div>
       <div>
-        <label style="display:block;font-size:13px;font-weight:bold;color:#555;margin-bottom:5px;">كيف كانت تجربتكِ للأجندة بشكل عام؟</label>
+        <label style="display:block;font-size:13px;font-weight:bold;color:#555;margin-bottom:5px;">كيف كانت تجربتكِ للمفكرة بشكل عام؟</label>
         <select name="التقييم_العام" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #ddd;border-radius:10px;font-family:inherit;font-size:14px;background:#fff;">
           <option value="رهيبة وسهلة وممتعة 💖">😍 رهيبة وسهلة وممتعة</option>
           <option value="حلوة بس يبيلها شوية تعديلات ✨">😊 حلوة بس يبيلها شوية تعديلات</option>
