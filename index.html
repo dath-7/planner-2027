@@ -3956,7 +3956,7 @@ Object.assign(Actions,{
 /* ===================== END OF PART 46 ===================== */
 /* ===================== PART 47: إظهار/إخفاء أقسام المفكرة + اختيارات رمضان ===================== */
 (()=>{
-const HS=[['vent','دفتر الفضفضة'],['grat','الحمد والامتنان'],['worship','العبادات'],['ramadan','رمضان'],['media','مكتباتي'],['budget','المالية'],['people','العلاقات'],['hobbies','الهوايات'],['cycle','دورتي الشهرية']];
+const HS=[['vent','دفتر الفضفضة'],['grat','الحمد والامتنان'],['worship','العبادات'],['ramadan','رمضان'],['media','مكتباتي'],['budget','المالية'],['people','العلاقات'],['hobbies','الهوايات'],['fun','بعض المرح'],['cycle','دورتي الشهرية']];
 const HT=[['week','الأسبوع'],['habits','العادات الأسبوعية'],['mood','المزاج']];
 const hid=()=>DB.settings.hide||[],st=document.createElement('style');document.head.appendChild(st);let S0=null;
 /* الإخفاء لا يحذف أي بيانات: يُخفي الأزرار ويتخطى الصفحات في التقليب فقط */
@@ -4040,6 +4040,290 @@ artSVG=function(spec){const h=baseArt.apply(this,arguments);if(!spec||!spec.bgN)
  let out=h;mv.forEach(x=>{out=out.replace(x,'')});return out.replace('</defs><g>','</defs><g>'+mv.join(''))};
 })();
 /* ===================== END OF PART 49 ===================== */
+/* ===================== PART 50: بعض المرح — حديقتي الصغيرة + لعبة الذاكرة + ألغاز صغيرة ===================== */
+/* البيانات في DB.data.fun27 فقط (لا تمس أي قسم آخر). لا مؤقتات ولا حركة إلا والصفحة مفتوحة. */
+(()=>{
+const fd=()=>{const f=data('fun27',()=>({}));f.g=f.g||{seed:'ward',st:0,drops:0,open:2,bloom:[],log:[]};return f};
+const st=document.createElement('style');st.id='st50';st.textContent=`
+.fun .tabs{flex-wrap:wrap}
+.fun .gcard{max-width:760px;margin-inline:auto}
+.fun .gview{border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:0 0 12px}
+.fun .gscene{display:block;width:100%;height:auto}
+.fun .gscene [data-act]{cursor:pointer;outline:none}
+.fun .gscene [data-act]:focus-visible .gin>ellipse:first-child{stroke:var(--rose);stroke-width:2}
+.fun .gin{transform-box:fill-box;transform-origin:50% 100%}
+.fun .gin.grow{animation:gGrow .42s cubic-bezier(.23,1,.32,1)}
+@keyframes gGrow{from{transform:scale(.7);opacity:.35}to{transform:none;opacity:1}}
+.fun .gstat{text-align:center;margin:0 0 4px;line-height:1.7}
+.fun .gq{font-size:17px;margin:14px 0 10px;text-align:center}
+.fun .gcard .chips{justify-content:center}
+.fun .glogd{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}
+.fun .glogd summary{cursor:pointer;color:var(--tx2);font-size:15px;padding:6px 0}
+.fun .chips{display:flex;flex-wrap:wrap;gap:8px}
+.fun .chip{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:8px 14px;min-height:44px;font:inherit;font-size:15px;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+.fun .chip:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.fun .chip:hover{border-color:var(--sage);background:var(--sage-bg)}}
+.fun .glog{list-style:none;margin:0;padding:0}
+.fun .glog li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fun .glog li:last-child{border-bottom:0}
+.fun .glog small{color:var(--tx2);white-space:nowrap}
+.fun .note{font-size:14px;color:var(--tx2);margin:8px 0 0}
+.fseeds{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:12px}
+.fseeds .btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.fseeds svg{width:26px;height:26px;flex-shrink:0}
+.fun .mbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.fun .mbar .btn{min-height:44px}
+.fun .mstat{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.fun .mstat b{color:var(--tx)}
+.fun .mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:440px;margin:0 auto}
+.fun .mcard{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:var(--rose-bg);font-size:clamp(26px,8vw,38px);line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;color:var(--tx);transition:background-color .18s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+.fun .mcard.down::after{content:"";width:22%;aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--rose) 45%,transparent)}
+.fun .mcard.up,.fun .mcard.ok{background:var(--card)}
+.fun .mcard.ok{background:var(--sage-bg);border-color:var(--sage);cursor:default}
+.fun .mcard.flip{animation:fFlip .2s cubic-bezier(.23,1,.32,1)}
+@keyframes fFlip{from{transform:scale(.92)}to{transform:none}}
+.fun .mcard:not(.ok):active{transform:scale(.97)}
+.fun .mdone{text-align:center;margin-top:16px}
+.fun .pzhd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.fun .pzq{font-size:18px;line-height:1.7;margin:4px 0 14px}
+.fun .pzseq{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 16px}
+.fun .pzseq span,.fun .pzgrid span{display:grid;place-items:center;min-width:52px;height:52px;padding:0 6px;border-radius:12px;background:var(--rose-bg);font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.fun .pzseq span.q,.fun .pzgrid span.q{background:var(--card);border:2px dashed var(--rose);color:var(--rose-tx,var(--rose));font-weight:700}
+@media(max-width:480px){.fun .pzseq{gap:5px}.fun .pzseq span{min-width:42px;height:42px;font-size:21px;padding:0 4px;border-radius:10px}}
+@media(max-width:380px){.fun .pzseq{gap:4px}.fun .pzseq span{min-width:34px;height:38px;font-size:18px;padding:0 3px}}
+.fun .pzgrid{display:grid;grid-template-columns:repeat(3,52px);gap:8px;justify-content:center;margin:0 0 16px}
+.fun .pzopts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.fun .pzopt{min-width:64px;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:22px;padding:6px 16px;cursor:pointer;transition:background-color .18s ease,border-color .18s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+.fun .pzopt.txt{font-size:17px}
+.fun .pzopt:active{transform:scale(.97)}
+.fun .pzopt.right{background:var(--sage-bg);border-color:var(--sage)}
+.fun .pzopt.wrong{background:var(--rose-bg);border-color:var(--rose);opacity:.75}
+.fun .pzopt .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sage);color:#fff;font-size:13px;margin-inline-start:6px;vertical-align:middle}
+.fun .pzopt svg{display:block;width:44px;height:44px}
+.fun .pzspot{display:grid;grid-template-columns:repeat(4,52px);gap:8px;justify-content:center}
+.fun .pzspot .pzopt{min-width:0;width:52px;height:52px;padding:4px}
+.fun .pzspot .pzopt svg{width:100%;height:100%}
+.fun .pzmsg{margin:16px 0 0;padding:12px 14px;border-radius:14px;line-height:1.7}
+.fun .pzmsg.ok{background:var(--sage-bg)}
+.fun .pzmsg.no{background:var(--rose-bg)}
+@media(prefers-reduced-motion:reduce){.fun .pzopt:active{transform:none}}
+@media(prefers-reduced-motion:reduce){.fun .gin.grow,.fun .mcard.flip{animation:none}.fun .chip:active,.fun .mcard:active{transform:none}}
+`;document.head.appendChild(st);
+
+/* ---------- الزهور ---------- */
+const FL=[['ward','وردة جورية','#E59BAA','#C97786',8],['khz','خزامى','#B9A5D8','#8E78B8',6],['uqh','أقحوانة','#F7EBD3','#E3B24F',12],['kraz','زهرة الكرز','#F4C3D0','#E08DA4',5],['shms','دوّار الشمس','#F2C14E','#8A5A3B',14],['tul','زهرة التوليب','#EE9C8E','#C9705F',6]];
+const fl=k=>FL.find(x=>x[0]===k)||FL[0];
+const STG=['بذرة','برعم صغير','نبتة خضراء','برعم زهرة','زهرة متفتحة'];
+const plantSVG=(k,s,small)=>{const [,,c,c2,n]=fl(k),L='#8FA893',L2='#6F8C74';
+ const stemH=[0,18,42,62,66][s],top=138-stemH;
+ let g=`<path d="M38 140h84l-8 34H46z" fill="#D8B49A"/><rect x="34" y="132" width="92" height="12" rx="5" fill="#C99E82"/><ellipse cx="80" cy="134" rx="40" ry="5" fill="#8C6A4F"/>`;
+ if(s===0)g+=`<ellipse cx="80" cy="130" rx="7" ry="5" fill="#A47B57"/><path d="M80 126q2-5 5-6" stroke="${L2}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+ else{g+=`<path d="M80 134V${top}" stroke="${L2}" stroke-width="3" stroke-linecap="round"/>`;
+  const lf=(y,dir,sz)=>`<path d="M80 ${y}q${dir*sz} ${-sz*.9} ${dir*sz*1.6} ${-sz*.2}q${-dir*sz*.7} ${sz*.9} ${-dir*sz*1.6} ${sz*.2}z" fill="${L}"/>`;
+  g+=lf(130-stemH*.35,-1,s===1?7:11)+lf(130-stemH*.35,1,s===1?7:11);
+  if(s>=2)g+=lf(130-stemH*.7,1,10)+lf(130-stemH*.7,-1,9);
+  if(s===3)g+=`<path d="M80 ${top+2}c-9-6-9-20 0-26c9 6 9 20 0 26z" fill="${c}" stroke="${c2}" stroke-width="1.2"/>`;
+  if(s===4){const cy=top-14,R=13;let p='';for(let i=0;i<n;i++){const a=i*360/n;p+=`<ellipse cx="80" cy="${cy-R}" rx="${n>10?4.5:7}" ry="${R}" fill="${c}" stroke="${c2}" stroke-width="1" transform="rotate(${a} 80 ${cy})"/>`}
+   g+=p+`<circle cx="80" cy="${cy}" r="${n>10?9:7}" fill="${c2}"/>`}}
+ return `<svg class="gplant" viewBox="${small?'20 40 120 140':'0 20 160 160'}" role="img" aria-label="${STG[s]}: ${fl(k)[1]}">${g}</svg>`};
+
+const STEPS=['اهتممتُ بنفسي','تعلّمتُ شيئاً جديداً','أنجزتُ هدفاً صغيراً','خصّصتُ وقتاً لهوايتي','كتبتُ في يومياتي','قضيتُ وقتاً جميلاً'];
+const dLbl=d=>`${num(+d.slice(8))} ${MONTHS[+d.slice(5,7)-1]}`;
+
+/* ---------- حديقتي: مشهد واحد ينمو ---------- */
+/* الحالة الجديدة في fun27.gd = {plots:[{t,st,d}], log:[{d,s}]}، والمرحلة ٠ بذرة ← ١ برعم ← ٢ نبتة ← ٣ زهرة متفتحة. الحقل القديم fun27.g يبقى كما هو دون حذف. */
+const GS=['بذرة','برعم','نبتة','زهرة متفتحة'];
+const SPOT=[[180,206,1],[108,194,.94],[254,196,.94],[52,178,.84],[310,180,.84],[146,166,.8],[218,166,.8],[86,148,.7],[278,150,.7],[182,140,.68],[28,206,.9],[334,208,.9]];
+const grow1=(G,d,quiet)=>{let P=G.plots.find(p=>p.st<3);if(!P)return null;P.st++;let out={p:P,bloom:false};
+ if(P.st>=3){P.d=d;out.bloom=true;if(G.plots.length<SPOT.length){const used=G.plots.map(p=>p.t),nx=FL.find(f=>!used.includes(f[0]))||FL[G.plots.length%FL.length];G.plots.push({t:nx[0],st:0})}}
+ return out};
+const gd=()=>{const f=fd();if(!f.gd){const o=f.g,G={plots:[],log:(o.log||[]).slice(-40)};
+  (o.bloom||[]).slice(0,SPOT.length-1).forEach(b=>G.plots.push({t:b.t,st:3,d:b.d}));
+  if(G.plots.length<SPOT.length)G.plots.push({t:o.seed||'ward',st:[0,1,2,2,3][o.st||0]});
+  const cur=G.plots[G.plots.length-1];if(cur.st>=3){cur.d=today();if(G.plots.length<SPOT.length)G.plots.push({t:(FL.find(x=>!G.plots.some(p=>p.t===x[0]))||FL[0])[0],st:0})}
+  for(let i=0;i<(o.drops||0);i++)grow1(G,today(),1);
+  f.gd=G}return f.gd};
+const head=(t,c,c2)=>{switch(t){
+ case 'khz':return [0,1,2,3,4,5].map(i=>`<ellipse cx="${i%2?2.2:-2.2}" cy="${-3-i*3.6}" rx="2.6" ry="3.2" fill="${c}"/>`).join('');
+ case 'tul':return `<path d="M-7 -2q-2-11 2-14l5 5l5-5q4 3 2 14q-7 4-14 0z" fill="${c}" stroke="${c2}" stroke-width=".8"/>`;
+ case 'ward':return `<circle cy="-8" r="8" fill="${c}"/><path d="M-4 -9a4 4 0 1 1 8 0a3 3 0 1 1-5 1" fill="none" stroke="${c2}" stroke-width="1.2" stroke-linecap="round"/>`;
+ default:{const n=t==='uqh'?12:t==='shms'?14:5,R=t==='shms'?10:t==='uqh'?8:7,w=t==='kraz'?4.2:2.4;let p='';
+  for(let i=0;i<n;i++)p+=`<ellipse cy="${-8-R*.55}" rx="${w}" ry="${R*.55}" fill="${c}" stroke="${c2}" stroke-width=".5" transform="rotate(${i*360/n} 0 -8)"/>`;
+  return p+`<circle cy="-8" r="${t==='shms'?4.6:t==='uqh'?3.2:2.4}" fill="${t==='kraz'?'#fff':c2}"/>`}}};
+const plant=(P,i,cur,lastI)=>{const [x,y,s]=SPOT[i],F=fl(P.t),L='#8FA893',L2='#6F8C74',h=[0,12,26,34][P.st];
+ const lf=(yy,dir,sz)=>`<path d="M0 ${yy}q${dir*sz} ${-sz*.8} ${dir*sz*1.5} ${-sz*.2}q${-dir*sz*.6} ${sz*.8} ${-dir*sz*1.5} ${sz*.2}z" fill="${L}"/>`;
+ let g=`<ellipse rx="15" ry="4.2" fill="#9C7A5C"/><ellipse cy="-1" rx="11" ry="2.4" fill="#B08D6C"/>`;
+ if(P.st===0)g+=`<ellipse cy="-3" rx="3.4" ry="2.4" fill="#7E5D43"/><path d="M0 -5q1-3 3-3.5" stroke="${L2}" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+ else{g+=`<path d="M0 -2V${-h}" stroke="${L2}" stroke-width="1.8" stroke-linecap="round"/>`+lf(-h*.35,-1,P.st===1?4.5:7)+lf(-h*.35,1,P.st===1?4.5:7);
+  if(P.st>=2)g+=lf(-h*.68,1,6)+lf(-h*.68,-1,5.5);
+  if(P.st===2)g+=`<path d="M0 ${-h+1}c-4-3-4-9 0-11c4 2 4 8 0 11z" fill="${F[2]}" stroke="${F[3]}" stroke-width=".7"/>`;
+  if(P.st===3)g+=`<g transform="translate(0 ${-h+8})">${head(P.t,F[2],F[3])}</g>`}
+ const lab=P.st===3?`${F[1]}، تفتّحت في ${dLbl(P.d)}`:`${GS[P.st]}: ${F[1]}`;
+ const act=P.st===3?`data-act="funFl" data-i="${i}"`:cur&&P.st===0?`data-act="funPick" data-i="${i}"`:'';
+ return `<g class="gp" transform="translate(${x} ${y}) scale(${s})" ${act} ${act?'role="button" tabindex="0"':'role="img"'} aria-label="${lab}"><g class="gin${i===lastI?' grow':''}">${g}</g></g>`};
+const tuft=(x,y,s)=>`<path d="M${x} ${y}q-3-7-5-9M${x} ${y}q0-8 1-11M${x} ${y}q3-6 6-8" stroke="#94B394" stroke-width="${1.3*s}" fill="none" stroke-linecap="round"/>`;
+const bfly=(x,y,c)=>`<g transform="translate(${x} ${y})" aria-hidden="true"><ellipse cx="-3.4" cy="-1" rx="3.6" ry="2.6" fill="${c}" transform="rotate(-25 -3.4 -1)"/><ellipse cx="3.4" cy="-1" rx="3.6" ry="2.6" fill="${c}" transform="rotate(25 3.4 -1)"/><ellipse cx="-2.4" cy="2.4" rx="2.2" ry="1.7" fill="${c}"/><ellipse cx="2.4" cy="2.4" rx="2.2" ry="1.7" fill="${c}"/><rect x="-.6" y="-3" width="1.2" height="7" rx=".6" fill="#7A6458"/></g>`;
+let gLast=-1;
+function scene(G){const n=G.plots.filter(p=>p.st===3).length,cur=G.plots.findIndex(p=>p.st<3);
+ const order=G.plots.map((p,i)=>i).sort((a,b)=>SPOT[a][1]-SPOT[b][1]);
+ return `<svg class="gscene" viewBox="0 0 360 230" role="group" aria-label="حديقتي: ${num(n)} من الزهور المتفتحة">
+ <rect width="360" height="230" fill="#FBF5EA"/><circle cx="300" cy="44" r="18" fill="#F6E3C0"/>
+ <path d="M0 112q60-26 130-12t130-6q60-12 100 8V230H0z" fill="#E3ECD9"/>
+ <path d="M0 128q90-20 180-4t180-6V230H0z" fill="#CFE0C4"/>
+ <path d="M150 230q14-42 30-104q8 50 34 104z" fill="#E9DFCB" opacity=".75"/>
+ <ellipse cx="322" cy="214" rx="9" ry="5" fill="#D9D0C4"/><ellipse cx="334" cy="218" rx="6" ry="3.6" fill="#E3DBD0"/><ellipse cx="40" cy="134" rx="7" ry="4" fill="#D9D0C4"/>
+ ${tuft(14,170,1)}${tuft(70,214,1)}${tuft(124,134,.8)}${tuft(236,132,.8)}${tuft(292,222,1)}${tuft(346,158,1)}${tuft(200,224,1)}
+ ${order.map(i=>plant(G.plots[i],i,i===cur,gLast)).join('')}
+ ${n>=1?bfly(70,92,'#E9B7C3'):''}${n>=3?bfly(268,104,'#C8B4D6'):''}${n>=6?bfly(212,78,'#F2D49B'):''}</svg>`}
+function garden(){const G=gd(),cur=G.plots.find(p=>p.st<3),left=cur?3-cur.st:0,n=G.plots.filter(p=>p.st===3).length;
+ const status=cur?`<b>${GS[cur.st]}: ${esc(fl(cur.t)[1])}</b> · ${left===1?'خطوة واحدة حتى تتفتح':left===2?'خطوتان حتى تتفتح':'ثلاث خطوات حتى تتفتح'}`
+  :`<b>حديقتكِ مزهرة بالكامل 🌷</b> وما زال بإمكانكِ تسجيل لحظاتكِ الجميلة.`;
+ return `<section class="card gcard"><div class="gview">${scene(G)}</div>
+ <p class="gstat">${status}</p>${cur&&cur.st===0?'<p class="note" style="text-align:center;margin:0 0 4px">اضغطي على البذرة لاختيار نوع زهرتها.</p>':''}
+ <h2 class="gq">ما الخطوة الجميلة التي قمتِ بها؟</h2>
+ <div class="chips">${STEPS.map((t,i)=>`<button class="chip" data-act="funStep" data-i="${i}">${t}</button>`).join('')}<button class="chip" data-act="funStep" data-i="x">خطوة أخرى…</button></div>
+ ${G.log.length?`<details class="glogd"><summary>لحظاتي الجميلة (${num(G.log.length)})</summary><ul class="glog">${G.log.slice(-6).reverse().map(x=>`<li><span>${esc(x.s)}</span><small>${dLbl(x.d)}</small></li>`).join('')}</ul></details>`:''}
+ <p class="note" style="text-align:center">حديقتكِ تنتظركِ دائماً، ولا شيء فيها يذبل.${n?` تفتّحت فيها حتى الآن ${cnt(n,'زهرة','زهرتان','زهرات')}.`:''}</p></section>`}
+
+/* ---------- لعبة الذاكرة ---------- */
+const cnt=(n,one,two,few)=>n===1?one+' واحدة':n===2?two:n>=3&&n<=10?num(n)+' '+few:num(n)+' '+one;
+const SYM=['🌸','🌿','🌙','⭐','☕','📖','🎀','🍓','🌷','🦋'];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let mem=null,memN=6;
+const memNew=()=>{const s=shuf(SYM).slice(0,memN);mem={c:shuf([...s,...s]),up:[],ok:[],tries:0,lock:false,last:-1,best:false}};
+const md=()=>{const f=fd();f.m=f.m||{best:{},games:0};return f.m};
+function memory(){if(!mem||mem.c.length!==memN*2)memNew();const M=md(),b=M.best[memN],won=mem.ok.length===mem.c.length;
+ return `<section class="card"><h2>لعبة الذاكرة</h2><p class="sub">اقلبي بطاقتين في كل مرة، وابحثي عن الأزواج المتطابقة.</p>
+ <div class="mbar"><div class="row" style="gap:8px">${[[6,'سهلة'],[8,'أصعب قليلاً']].map(([n,t])=>`<button class="btn sm ${memN===n?'':'ghost'}" data-act="funMemN" data-n="${n}">${t}</button>`).join('')}</div>
+ <div class="mstat" aria-live="polite"><span>المحاولات: <b>${num(mem.tries)}</b></span><span>الأزواج: <b>${num(mem.ok.length/2)}</b> من ${num(memN)}</span>${b?`<span>أفضل نتيجة: <b>${num(b)}</b></span>`:''}</div></div>
+ <div class="mgrid">${mem.c.map((s,i)=>{const ok=mem.ok.includes(i),up=ok||mem.up.includes(i);
+  return `<button class="mcard ${ok?'ok':up?'up':'down'}${i===mem.last?' flip':''}" data-act="funCard" data-i="${i}" aria-label="${up?'بطاقة مكشوفة: '+s:'بطاقة مقلوبة رقم '+num(i+1)}" ${ok?'aria-disabled="true"':''}>${up?s:''}</button>`}).join('')}</div>
+ ${won?`<div class="mdone"><p style="margin:0 0 4px"><b>أحسنتِ! وجدتِ كل الأزواج في ${cnt(mem.tries,'محاولة','محاولتين','محاولات')}.</b></p>${mem.best?'<p class="sub" style="margin:0 0 10px">هذه أفضل نتيجة لكِ حتى الآن 🌷</p>':'<p class="sub" style="margin:0 0 10px">جولة جميلة، استمتعي بالمزيد متى شئتِ.</p>'}</div>`:''}
+ <div class="row" style="justify-content:center;margin-top:14px"><button class="btn ${won?'':'ghost'}" data-act="funMemNew">${won?'العبي مرة أخرى':'جولة جديدة'}</button></div></section>`}
+
+/* ---------- ألغاز صغيرة ---------- */
+const KT={seq:'إكمال النمط',odd:'العنصر المختلف',grid:'القطعة الناقصة',ord:'ترتيب الأشكال',spot:'اكتشفي المختلف',lg:'لغز منطقي'};
+const circ=r=>`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="${r}" fill="#C8B4D6"/></svg>`;
+const PZ=[
+ {t:'seq',q:'ما الذي يأتي بعد ذلك؟',v:['🌸','🌿','🌸','🌿','🌸'],o:['🌿','🌸','🍓'],a:0,e:'يتناوب النمط بين الزهرة والورقة، فبعد الزهرة تأتي الورقة.',h:'انظري إلى ما يأتي بعد كل زهرة.'},
+ {t:'seq',q:'ما العدد التالي؟',v:['٢','٤','٦','٨'],o:['٩','١٠','١٢'],a:1,e:'يزيد كل عدد اثنين على العدد الذي قبله: ٨ + ٢ = ١٠.',h:'احسبي الفرق بين كل عددين متتاليين.'},
+ {t:'seq',q:'ما العدد التالي؟',v:['١','٢','٤','٨'],o:['١٠','١٢','١٦'],a:2,e:'كل عدد ضِعف العدد الذي قبله: ٨ × ٢ = ١٦.',h:'هل يُضاف إلى العدد شيء، أم يتضاعف؟'},
+ {t:'seq',q:'ما الذي يأتي بعد ذلك؟',v:['☕','☕','📖','☕','☕'],o:['☕','📖','🌙'],a:1,e:'يتكرر النمط: كوبان ثم كتاب، فبعد الكوبين يأتي الكتاب.',h:'عدّي الأكواب قبل كل كتاب.'},
+ {t:'seq',q:'ما الذي يأتي بعد ذلك؟',v:['🌑','🌓','🌕','🌑','🌓'],o:['🌑','🌕','🌓'],a:1,e:'تتكرر ثلاث صور للقمر بالترتيب نفسه، فبعد التربيع يأتي البدر.',h:'ابحثي عن المجموعة التي تتكرر.'},
+ {t:'odd',q:'أيّ هذه الأشياء مختلف عن البقية؟',o:['🌷','🌹','🌻','🍎'],a:3,e:'كلها زهور إلا التفاحة، فهي فاكهة.',h:'فكّري في نوع كل شيء.'},
+ {t:'odd',q:'أيّ عدد مختلف عن البقية؟',o:['٣','٥','٨','١١'],a:2,e:'كلها أعداد فردية إلا ٨، فهو عدد زوجي.',h:'جرّبي قسمة كل عدد على ٢.'},
+ {t:'odd',q:'أيّ كلمة مختلفة عن البقية؟',o:['الأحد','الاثنين','مارس','الخميس'],a:2,e:'مارس اسم شهر، والبقية أيام من الأسبوع.',h:'ثلاث كلمات منها من مجموعة واحدة.'},
+ {t:'odd',q:'أيّ هذه مختلف في لونه؟',o:['🍓','🍒','🍋','🍎'],a:2,e:'كلها حمراء إلا الليمونة، فلونها أصفر.',h:'انظري إلى الألوان لا إلى الأشكال.'},
+ {t:'grid',q:'ما الصورة الناقصة؟',v:['🌸','🌿','🌙','🌿','🌙','🌸','🌙','🌸','؟'],o:['🌸','🌿','🌙'],a:1,e:'في كل صف وكل عمود تظهر الصور الثلاث مرة واحدة، فالناقص في الصف الأخير هو الورقة.',h:'ما الصورة التي لم تظهر بعد في الصف الأخير؟'},
+ {t:'grid',q:'ما العدد الناقص؟',v:['١','٢','٣','٢','٤','٦','٣','٦','؟'],o:['٧','٨','٩'],a:2,e:'الصف الأخير يزيد ثلاثة في كل مرة: ٣ ثم ٦ ثم ٩.',h:'كل صف يزيد بمقدار ثابت؛ ما مقدار الزيادة في الصف الأخير؟'},
+ {t:'grid',q:'ما الصورة الناقصة؟',v:['⭐','⭐','⭐','🌙','🌙','🌙','🌸','🌸','؟'],o:['⭐','🌙','🌸'],a:2,e:'كل صف فيه صورة واحدة تتكرر ثلاث مرات، فالناقص زهرة.',h:'انظري إلى كل صف على حدة.'},
+ {t:'ord',q:'اضغطي على الدوائر من الأصغر إلى الأكبر.',it:[[8,circ(8),'دائرة'],[12,circ(12),'دائرة'],[16,circ(16),'دائرة'],[20,circ(20),'دائرة']],e:'أحسنتِ، هذا هو الترتيب من الأصغر إلى الأكبر.',h:'ابدئي بأصغر دائرة تراها عينكِ.'},
+ {t:'ord',q:'رتّبي مراحل نمو الزهرة من البداية إلى النهاية.',it:[0,1,2,4].map((s,i)=>[i,'',STG[s]]),plant:1,e:'تبدأ الزهرة بذرةً، ثم برعماً صغيراً، ثم نبتة خضراء، ثم تتفتح.',h:'ابدئي بما يوضع في التراب أولاً.'},
+ {t:'ord',q:'اضغطي على الأعداد من الأصغر إلى الأكبر.',it:[[4,'٤'],[9,'٩'],[17,'١٧'],[23,'٢٣']],e:'الترتيب الصحيح: ٤، ٩، ١٧، ٢٣.',h:'ابدئي بأصغر عدد.'},
+ {t:'spot',q:'اكتشفي الدائرة المختلفة في لونها.',k:'c',e:'هذه الدائرة أفتح قليلاً من بقية الدوائر.',h:'دقّقي النظر في درجات اللون.'},
+ {t:'spot',q:'اكتشفي الدائرة المختلفة في حجمها.',k:'s',e:'هذه الدائرة أصغر قليلاً من بقية الدوائر.',h:'قارني حجم كل دائرة بجارتها.'},
+ {t:'lg',q:'لديكِ ثلاث وردات، أهديتِ صديقتكِ وردة واحدة، ثم اشتريتِ وردتين. كم وردة لديكِ الآن؟',o:['٣','٤','٥'],a:1,e:'٣ − ١ + ٢ = ٤ وردات.',h:'احسبي خطوة بخطوة.'},
+ {t:'lg',q:'إذا كان اليوم الثلاثاء، فما اليوم بعد ثلاثة أيام؟',o:['الخميس','الجمعة','السبت'],a:1,e:'بعد الثلاثاء يأتي الأربعاء، ثم الخميس، ثم الجمعة.',h:'عدّي الأيام واحداً واحداً.'},
+ {t:'lg',q:'الشاي أسخن من الحليب، والحليب أسخن من العصير. أيّها الأبرد؟',o:['الشاي','الحليب','العصير'],a:2,e:'الشاي هو الأسخن، ثم الحليب، والعصير هو الأبرد.',h:'رتّبي المشروبات من الأسخن إلى الأبرد.'},
+ {t:'lg',q:'في الحديقة أربعة أصص، في كل أصيص زهرتان. كم زهرة في الحديقة؟',o:['٦','٨','١٠'],a:1,e:'٤ × ٢ = ٨ زهرات.',h:'اجمعي زهرتين أربع مرات.'}];
+const pd=()=>{const f=fd();f.p=f.p||{i:0,done:[]};return f.p};
+let ps=null;
+const psNew=()=>{const P=PZ[pd().i];ps={i:pd().i,sel:[],wrong:[],ok:false,sol:false};
+ if(P.o)ps.perm=shuf(P.o.map((_,k)=>k));if(P.it)ps.perm=shuf(P.it.map((_,k)=>k));if(P.t==='spot')ps.odd=Math.floor(Math.random()*16)};
+function puzzles(){const D=pd();if(!ps||ps.i!==D.i)psNew();const P=PZ[D.i],fin=ps.ok||ps.sol;
+ let vis='',opts='';
+ if(P.t==='seq')vis=`<div class="pzseq" dir="rtl">${P.v.map(x=>`<span>${x}</span>`).join('')}<span class="q">؟</span></div>`;
+ if(P.t==='grid')vis=`<div class="pzgrid">${P.v.map(x=>`<span class="${x==='؟'?'q':''}">${x}</span>`).join('')}</div>`;
+ if(P.o)opts=`<div class="pzopts">${ps.perm.map(k=>{const c=fin&&k===P.a?'right':ps.wrong.includes(k)?'wrong':'';
+   return `<button class="pzopt ${/[؀-ۿ]{2}/.test(P.o[k])?'txt':''} ${c}" data-act="funPz" data-k="${k}" ${fin?'disabled':''}>${P.o[k]}</button>`}).join('')}</div>`;
+ if(P.t==='ord')opts=`<div class="pzopts">${ps.perm.map(k=>{const n=ps.sel.indexOf(k),x=P.it[k];
+   return `<button class="pzopt ${P.plant||x[1].startsWith('<svg')?'':'txt'} ${fin?'right':''}" data-act="funPz" data-k="${k}" aria-label="${x[2]||x[1]}${n>=0?'، الاختيار رقم '+num(n+1):''}" ${fin||n>=0?'disabled':''}>${P.plant?plantSVG('ward',[0,1,2,4][k],1):x[1]}${n>=0?`<span class="n">${num(n+1)}</span>`:''}</button>`}).join('')}</div>`;
+ if(P.t==='spot')opts=`<div class="pzspot">${Array.from({length:16},(_,k)=>{const odd=k===ps.odd,c=fin&&odd?'right':ps.wrong.includes(k)?'wrong':'';
+   const svg=P.k==='c'?`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="${odd?'#D9C8E4':'#C8B4D6'}"/></svg>`:circ(odd?13.5:17);
+   return `<button class="pzopt ${c}" data-act="funPz" data-k="${k}" aria-label="دائرة رقم ${num(k+1)}" ${fin?'disabled':''}>${svg}</button>`}).join('')}</div>`;
+ const msg=ps.ok?`<div class="pzmsg ok" role="status"><b>إجابة صحيحة 🌿</b><br>${P.e}</div>`:ps.sol?`<div class="pzmsg ok" role="status"><b>الحل:</b> ${P.e}</div>`
+  :ps.wrong.length||ps.bad?`<div class="pzmsg no" role="status"><b>ليست هذه الإجابة، جرّبي مرة أخرى.</b><br>تلميح: ${P.h}</div>`:'';
+ return `<section class="card pz"><div class="pzhd"><span class="pill">${KT[P.t]}</span><span class="sub">اللغز ${num(D.i+1)} من ${num(PZ.length)} · حللتِ ${num(D.done.length)}</span></div>
+ <p class="pzq">${P.q}</p>${vis}${opts}${msg}
+ <div class="row" style="justify-content:center;margin-top:16px;gap:10px">${!fin&&(ps.wrong.length||ps.bad)?`<button class="btn ghost" data-act="funPzSol">عرض الحل</button>`:''}${P.t==='ord'&&ps.bad?`<button class="btn ghost" data-act="funPzRe">إعادة المحاولة</button>`:''}<button class="btn ${fin?'':'ghost'}" data-act="funPzNext">اللغز التالي</button></div></section>`}
+
+/* ---------- الصفحة ---------- */
+let fTab='g';const TABS=[['g','حديقتي الصغيرة',garden],['m','لعبة الذاكرة',memory],['p','ألغاز صغيرة',puzzles]];
+reg('fun',el=>{const T=TABS.find(t=>t[0]===fTab)||TABS[0];
+ el.innerHTML=`<div class="fun"><h1>بعض المرح</h1><p class="sub">مساحة خفيفة للاستراحة، بلا واجبات ولا ضغط.</p>
+ ${TABS.length>1?`<div class="tabs">${TABS.map(t=>`<button class="tab ${t[0]===T[0]?'on':''}" data-act="funTab" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>`:''}
+ <div id="funbd">${T[2]()}</div></div>`});
+
+const addStep=t=>{const G=gd(),d=today();G.log.push({d,s:t});if(G.log.length>40)G.log.splice(0,G.log.length-40);
+ const r=grow1(G,d);gLast=r?G.plots.indexOf(r.p):-1;save();render();gLast=-1;
+ UI.toast(r&&r.bloom?`تفتّحت ${fl(r.p.t)[1]} 🌸${G.plots.some(p=>p.st<3)?' وزُرعت بذرة جديدة':''}`:r?'نمت نبتتكِ خطوة 🌿':'حُفظت لحظتكِ الجميلة 🌷','ok')};
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.gscene [data-act]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+Object.assign(Actions,{
+ funTab:a=>{fTab=a.dataset.t;render()},
+ funPz:a=>{const P=PZ[pd().i],k=+a.dataset.k;if(!ps||ps.ok||ps.sol)return;
+  const win=()=>{ps.ok=true;const D=pd();if(!D.done.includes(D.i)){D.done.push(D.i);save()}};
+  if(P.t==='ord'){if(ps.sel.includes(k))return;ps.sel.push(k);if(ps.sel.length===P.it.length){const good=ps.sel.every((x,j)=>j===0||P.it[x][0]>P.it[ps.sel[j-1]][0]);if(good)win();else ps.bad=true}}
+  else if(P.t==='spot'){if(k===ps.odd)win();else if(!ps.wrong.includes(k))ps.wrong.push(k)}
+  else{if(k===P.a)win();else if(!ps.wrong.includes(k))ps.wrong.push(k)}
+  render()},
+ funPzSol:()=>{if(ps){ps.sol=true;if(PZ[pd().i].t==='ord')ps.sel=PZ[pd().i].it.map((x,k)=>[x[0],k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);render()}},
+ funPzRe:()=>{if(ps){ps.sel=[];ps.bad=false;render()}},
+ funPzNext:()=>{const D=pd();D.i=(D.i+1)%PZ.length;save();psNew();render()},
+ funMemN:a=>{memN=+a.dataset.n;memNew();render()},
+ funMemNew:()=>{memNew();render()},
+ funCard:a=>{const i=+a.dataset.i,m=mem;if(!m||m.lock||m.ok.includes(i)||m.up.includes(i))return;m.up.push(i);m.last=i;
+  if(m.up.length===2){m.tries++;const [x,y]=m.up;
+   if(m.c[x]===m.c[y]){m.ok.push(x,y);m.up=[];
+    if(m.ok.length===m.c.length){const M=md();M.games++;if(!M.best[memN]||m.tries<M.best[memN]){M.best[memN]=m.tries;m.best=true}save()}}
+   else{m.lock=true;setTimeout(()=>{if(mem!==m)return;m.up=[];m.lock=false;m.last=-1;if(location.hash==='#/fun'&&fTab==='m')render()},850)}}
+  render()},
+ funStep:a=>{const i=a.dataset.i;if(i!=='x')return addStep(STEPS[+i]);
+  UI.form('خطوة جميلة',[{k:'s',label:'ما الخطوة الجميلة التي قمتِ بها؟',req:1}],{},v=>{const t=String(v.s||'').trim().slice(0,80);if(!t)throw new Error('اكتبي الخطوة');addStep(t)})},
+ funPick:a=>{const i=+a.dataset.i;UI.open(`<h2>اختاري زهرة لهذه البذرة</h2><div class="fseeds">${FL.map(f=>`<button class="btn ghost" data-act="funPickT" data-i="${i}" data-k="${f[0]}"><svg viewBox="-12 -22 24 24" aria-hidden="true">${head(f[0],f[2],f[3])}</svg>${f[1]}</button>`).join('')}</div>`)},
+ funPickT:a=>{const P=gd().plots[+a.dataset.i];if(P&&P.st===0){P.t=a.dataset.k;save()}UI.close();render()},
+ funFl:a=>{const P=gd().plots[+a.dataset.i];if(P)UI.toast(`${fl(P.t)[1]}، تفتّحت في ${dLbl(P.d)} 🌸`,'ok')}});
+/* ---------- التنقل: بعد «الهوايات» ---------- */
+if(!NAV.some(n=>n[0]==='fun')){const i=NAV.findIndex(n=>n[0]==='hobbies');NAV.splice(i>=0?i+1:NAV.length,0,['fun','بعض المرح','sun'])}
+if(!SECT.some(s=>s[0]==='fun')){const i=SECT.findIndex(s=>s[0]==='hobbies');SECT.splice(i>=0?i+1:SECT.length,0,['fun','بعض المرح','#C8B4D6'])}
+if(Array.isArray(SEQ)&&!SEQ.includes('fun')){const i=SEQ.indexOf('hobbies');SEQ.splice(i>=0?i+1:SEQ.length,0,'fun')}
+})();
+/* ===================== END OF PART 50 ===================== */
+/* ===================== PART 51: ركن التلوين — فصل الأجزاء وتكبير الصغيرة (محراب وفانوس، تلال وبحيرة، كوخ وحديقة، توليب الربيع، ماندالا هندسية) ===================== */
+(()=>{
+/* ترتيب الأجزاء وعددها كما هو في كل رسمة (إلا زهور الكوخ في آخرها) حتى تبقى الألوان المحفوظة في أماكنها. */
+const set=(id,fn)=>{const it=CKT.find(x=>x.id===id);if(it)it.f=fn(it.f)};
+const ann=(x,y,r1,r2)=>cI(x,y,r2)+`M${x-r1} ${y}a${r1} ${r1} 0 1 1 ${2*r1} 0a${r1} ${r1} 0 1 1 ${-2*r1} 0Z`;
+/* محراب وفانوس: النجمة تحت الفانوس لا خلفه، بلا خط يشقّ الفانوس، والنجوم الصغيرة بعيدة عن الخطوط المتموجة، والبلاط لا يدخل في العمود */
+set('i3',()=>()=>{const b=bd();b.r('M-96 132V-18Q-96-92 0-130Q96-92 96-18V132Z','arch').r('M-80 132V-14Q-80-78 0-110Q80-78 80-14V132Z','inner').r(stP(26,15,8),'ms','translate(0 -6)').r(cI(0,-6,6),'mc');
+ b.r(rC(-96,100,34,32,2),'col').r(rC(62,100,34,32,2),'col');b.d('M0-130V-116','M-66 -10q-14 20 0 40q14 20 0 40','M66 -10q14 20 0 40q-14 20 0 40');
+ b.r('M-10-110H10L14-96H-14Z','lcap','translate(0 -6)').r('M-12-96H12Q24-70 12-44H-12Q-24-70-12-96Z','lbody','translate(0 -6)');
+ for(let i=0;i<6;i++)b.r(pY([[-60+i*20,118],[-50+i*20,107],[-40+i*20,118],[-50+i*20,129]]),'tile');
+ [[-46,-46],[46,-46],[-38,48],[38,48]].forEach(([x,y])=>b.r(stP(12,6,4),'sm',`translate(${x} ${y})`));return b});
+/* تلال وبحيرة: الحلقتان حول الشمس صارتا جزأين يُلوَّنان (كانتا خطوطاً فقط فيتلوّن السماء كلها)، وجذوع الأشجار أعرض */
+set('s1',()=>()=>{const b=bd();b.r(rC(-130,-130,260,260,14),'sky').r(cI(40,-40,44),'halo').r(cI(40,-40,30),'sun').d(cI(40,-40,50),cI(40,-40,56));
+ b.r(cLd(-110,-70,1.1),'cl').r(cLd(-30,-100,.8),'cl').r('M-130 40Q-90-4-40 36Q0 0 50 30Q90-2 130 28V130H-130Z','h1').r('M-130 70Q-70 30-10 66Q50 40 130 62V130H-130Z','h2').r('M-130 100Q-60 74 0 96Q60 78 130 94V130H-130Z','h3');
+ [[-86,76],[-62,84],[70,70],[96,78]].forEach(([x,y])=>{b.r(pY([[x,y-34],[x-12,y-8],[x+12,y-8]]),'pine').r(pY([[x,y-22],[x-16,y+6],[x+16,y+6]]),'pine').r(rC(x-5,y+6,10,12,1),'tr')});
+ b.r('M-130 110Q-40 98 0 108Q50 98 130 108V130H-130Z','lake').d('M-60 114h30M10 120h40M-20 124h24','M-70-30q8-8 16 0q8-8 16 0','M-20-60q6-6 12 0q6-6 12 0');
+ b.r(ann(40,-40,44,50),'ring').r(ann(40,-40,50,56),'ring');b.mv=[2,'r2'];return b});
+/* كوخ وحديقة: الشجرة والسحابة داخل الإطار، وزهور أكبر من خمس بتلات (كانت ٦٥ جزءاً دقيقاً يصعب لمسها) */
+set('s3',()=>()=>{const b=bd();b.r(rC(-130,-130,260,260,14),'sky').r(cLd(-110,-80,1.2),'cl').r(cLd(14,-96,.9),'cl').r(cI(102,-100,16),'sun');
+ b.r('M-130 80Q-50 56 0 74Q60 56 130 78V130H-130Z','grass').r('M-14 130Q-4 96 6 80L24 80Q30 100 56 130Z','path');
+ b.r(rC(-62,10,100,72,2),'wall').r(pY([[-72,12],[-12,-40],[48,12]]),'roof').r(rC(18,-40,14,30,1),'chim').r(rC(-24,38,26,44,13),'door').r(rC(-52,28,20,20,2),'win').r(rC(8,28,20,20,2),'win');
+ b.d('M-42 28V48M-52 38H-32M18 28V48M8 38H28','M25-48q-8-12 2-22q10-10 0-22','M-72 12L-12-40L48 12');
+ b.r(rC(-108,38,8,44,2),'trunk').r(cI(-104,20,26),'tree').r(cI(-86,34,17),'tree').r(cI(-116,38,13),'tree');
+ for(let i=0;i<6;i++)b.r(pY([[62+i*12,64],[62+i*12+5,56],[62+i*12+10,64],[62+i*12+10,86],[62+i*12,86]]),'fence');
+ [[-100,104],[-66,114],[-30,110],[76,106],[108,114]].forEach(([x,y],i)=>{for(let k=0;k<5;k++)b.r(lF(x,y,14,k*72,7),'fl'+(i%2));b.r(cI(x,y,5),'flc')});return b});
+/* توليب الربيع: سيقان أعرض */
+set('f6',f=>()=>{const b=f();b.R.forEach(x=>{if(x[1]==='stem')x[0]=x[0].replace(/^M(-?[\d.]+) 130V(-?[\d.]+)H(-?[\d.]+)V130Z$/,(m,a,y,c)=>`M${+a-1} 130V${y}H${+c+1}V130Z`)});return b});
+/* ماندالا هندسية: البتلات الداخلية الرفيعة أعرض قليلاً (نفس العدد) */
+set('m2',f=>()=>{const b=f(),P=bd().mand([['petal',10,30,12,14,0,'g']]).R;let k=0;b.R.forEach(x=>{if(x[1]==='g'&&P[k])x[0]=P[k++][0]});return b});
+/* الأجزاء المضافة في آخر الرسمة تُرسم بعد جزء معيّن (لا فوق كل شيء) مع بقاء أرقامها في الآخر */
+const baseArt=artSVG;
+artSVG=function(spec){const h=baseArt.apply(this,arguments);if(!spec||!spec.mv)return h;
+ const [n,after]=spec.mv,all=h.match(/<path data-act="mandPaint"[^>]*\/><path class="shade"[^>]*\/>/g)||[],mv=all.slice(-n),a=all.find(x=>x.includes(`data-r="${after}"`));
+ if(!a||mv.includes(a))return h;let out=h;mv.forEach(x=>{out=out.replace(x,'')});return out.replace(a,a+mv.join(''))};
+})();
+/* ===================== END OF PART 51 ===================== */
 
 
 
